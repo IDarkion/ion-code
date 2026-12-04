@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ion Code — A Hyper-Hackable Text Editor for the AI Era</title>
+<meta name="description" content="Ion Code: a portable text editor for Windows based on Pulsar and Atom, with fast startup, live Markdown/CSV/Office/PDF viewers and its own green themes.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<script>
+  // Dark by default. Only an explicit click in Settings changes it (saved under a versioned key).
+  (function () {
+    var pref = null;
+    try { pref = localStorage.getItem('ion-site-theme-v1'); } catch (e) {}
+    pref = pref || 'dark';
+    var eff = pref === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : pref;
+    document.documentElement.setAttribute('data-theme', eff);
+    document.documentElement.setAttribute('data-pref', pref);
+  })();
+</script>
+<style>
+  :root {
+    --bg: #161c19; --bg2: #1b221f; --card: #202925; --line: #2c3833; --text: #d4dbd7; --muted: #8fa198;
+    --ion: #4fbf7e; --ion2: #3dae6b; --mint: #6fdc9e; --blue: #7fb4ff; --gold: #e5c07b; --coral: #ff9e8a;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  [data-theme="light"] {
+    --bg: #f5f9f7; --bg2: #e9f1ed; --card: #ffffff; --line: #d3e1da; --text: #1f2a25; --muted: #5b6e65;
+    --ion: #2f9e5f; --ion2: #3dae6b; --mint: #1d8a4e; --blue: #2a64c5; --gold: #9a6a00; --coral: #c2412b;
+    --shadow: 0 10px 30px rgba(30,60,45,.12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  a { color: var(--ion); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: Consolas, "Cascadia Code", monospace; font-size: .9em; background: var(--bg2); border: 1px solid var(--line); border-radius: 5px; padding: 0 .3em; color: var(--coral); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  /* top bar */
+  header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; letter-spacing: .08em; }
+  .brand img { width: 30px; height: 30px; }
+  nav { margin-left: auto; display: flex; gap: 18px; font-size: 15px; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  .user { position: relative; }
+  .user > button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+  .user > button:hover { color: var(--ion); border-color: var(--ion); }
+  .menu { position: absolute; right: 0; top: 46px; width: 250px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 8px; display: none; }
+  .menu.open { display: block; }
+  .menu .tab { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--ion); padding: 6px 8px 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .menu .label { font-size: 13px; color: var(--muted); padding: 2px 8px 6px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 4px 4px; }
+  .seg button { border: 1px solid var(--line); background: var(--bg2); color: var(--text); border-radius: 8px; padding: 7px 0; cursor: pointer; font: inherit; font-size: 13px; }
+  .seg button[aria-pressed="true"] { background: var(--ion2); border-color: var(--ion2); color: #fff; }
+
+  /* hero */
+  .hero { padding: 72px 0 40px; text-align: center; background: radial-gradient(900px 380px at 50% -40px, color-mix(in srgb, var(--ion) 22%, transparent), transparent 70%); }
+  .hero img.logo { width: 128px; height: 128px; filter: drop-shadow(0 8px 24px color-mix(in srgb, var(--ion) 35%, transparent)); }
+  .hero h1 { font-size: clamp(40px, 7vw, 64px); letter-spacing: .14em; margin: 14px 0 4px; font-weight: 600; }
+  .hero .tag { font-size: clamp(18px, 2.6vw, 24px); color: var(--mint); margin: 0; }
+  .hero .credit { color: var(--muted); margin: 6px 0 28px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; border: 1px solid var(--line); color: var(--text); background: var(--card); }
+  .btn:hover { text-decoration: none; border-color: var(--ion); }
+  .btn.main { background: var(--ion2); border-color: var(--ion2); color: #fff; }
+  .btn.main:hover { filter: brightness(1.08); }
+  .small { font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+  /* shots */
+  .shot { margin: 34px auto 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); max-width: 1040px; background: var(--card); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot img[hidden] { display: none; }
+  [data-theme="dark"] .only-light, [data-theme="light"] .only-dark { display: none !important; }
+  .tabs { display: flex; gap: 6px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+  .tabs button { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  .tabs button[aria-selected="true"] { color: var(--text); border-color: var(--ion); }
+
+  section { padding: 64px 0 8px; }
+  h2 { font-size: 30px; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 28px; max-width: 760px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .k { color: var(--ion); font-family: Consolas, monospace; font-size: 13px; }
+
+  /* editions */
+  .eds { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .ed { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .ed header { display: flex; align-items: center; gap: 12px; }
+  .ed img { width: 46px; height: 46px; }
+  .ed h3 { margin: 0; font-size: 20px; }
+  .ed .badge { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--muted); }
+  .ed ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .ed .btn { margin-top: auto; justify-content: center; }
+
+  /* journey */
+  .journey { display: grid; gap: 14px; }
+  details.step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0; }
+  details.step summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; gap: 14px; align-items: baseline; }
+  details.step summary::-webkit-details-marker { display: none; }
+  details.step summary .n { color: var(--ion); font-family: Consolas, monospace; font-size: 14px; min-width: 26px; }
+  details.step summary .t { font-weight: 600; font-size: 17px; }
+  details.step summary .s { color: var(--muted); font-size: 14px; margin-left: auto; text-align: right; }
+  details.step[open] summary { border-bottom: 1px solid var(--line); }
+  .pfs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .pfs > div { padding: 14px 20px 18px; }
+  .pfs > div + div { border-left: 1px solid var(--line); }
+  .pfs h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+  .pfs .p h4 { color: var(--coral); } .pfs .f h4 { color: var(--gold); } .pfs .s2 h4 { color: var(--ion); }
+  .pfs p { margin: 0; font-size: 15px; }
+  .num { font-weight: 700; color: var(--mint); }
+
+  ol.install { padding-left: 20px; } ol.install li { margin: 6px 0; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--bg2); color: var(--ion); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+
+  footer { margin-top: 70px; border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .user { margin-left: auto; }
+    .pfs { grid-template-columns: 1fr; }
+    .pfs > div + div { border-left: 0; border-top: 1px solid var(--line); }
+    details.step summary { flex-wrap: wrap; }
+    details.step summary .s { margin-left: 40px; text-align: left; width: 100%; }
+    .hero { padding-top: 48px; }
+    th, td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.svg" alt="">ION CODE</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#editions">Download</a>
+      <a href="#journey">Problems &amp; solutions</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/IDarkion/ion-code">GitHub</a>
+    </nav>
+    <div class="user">
+      <button id="userBtn" aria-label="User menu" aria-haspopup="true" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      </button>
+      <div class="menu" id="menu" role="menu">
+        <div class="tab">Settings</div>
+        <div class="label">Theme</div>
+        <div class="seg" id="themeSeg">
+          <button data-v="system">System</button>
+          <button data-v="light">Light</button>
+          <button data-v="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <img class="logo" src="img/logo.svg" alt="Ion Code logo">
+      <h1>ION CODE</h1>
+      <p class="tag">A Hyper-Hackable Text Editor for the AI Era</p>
+      <p class="credit">Based on Pulsar and Atom · portable · Windows 10/11 64-bit</p>
+      <div class="cta">
+        <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCodeNightly-0.1.0-win-x64.zip">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Download Nightly 0.1.0
+        </a>
+        <a class="btn" href="#editions">All editions</a>
+        <a class="btn" href="https://github.com/IDarkion/ion-code">View on GitHub</a>
+      </div>
+      <p class="small">Zip, about 380 MB. Unzip and run, nothing to install.</p>
+
+      <div class="tabs" role="tablist" id="shotTabs">
+        <button role="tab" aria-selected="true" data-s="markdown">Live Markdown</button>
+        <button role="tab" aria-selected="false" data-s="csv">CSV table</button>
+        <button role="tab" aria-selected="false" data-s="welcome">Welcome</button>
+      </div>
+      <div class="shot" id="shot">
+        <img data-s="markdown" class="only-dark" src="img/markdown-dark.png" alt="Ion Code rendering a Markdown note with Ion Dark">
+        <img data-s="markdown" class="only-light" src="img/markdown-light.png" alt="Ion Code rendering a Markdown note with Ion Light">
+        <img data-s="csv" class="only-dark" src="img/csv-dark.png" alt="A CSV file shown as a table with Ion Dark" hidden>
+        <img data-s="csv" class="only-light" src="img/csv-light.png" alt="A CSV file shown as a table with Ion Light" hidden>
+        <img data-s="welcome" src="img/welcome-dark.png" alt="The Ion Code welcome screen" hidden>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What Ion Code adds to Pulsar</h2>
+      <p class="lead">Everything Pulsar does still works: packages, themes and the package store. On top of that:</p>
+      <div class="grid">
+        <div class="card"><div class="k">startup</div><h3>Window right away</h3><p>Packages load in three phases (visual, functional, secondary) instead of being preloaded all at once.</p></div>
+        <div class="card"><div class="k">ion-dark · ion-light</div><h3>Its own themes</h3><p>Green-tinted graphite or mint white, with the logo's greens as accent. The whole UI follows the editor background.</p></div>
+        <div class="card"><div class="k">md-vivo</div><h3>Live Markdown</h3><p>Renders as you type, like a notes app. Only the line under the cursor shows the raw syntax. <code>Esc</code> renders everything.</p></div>
+        <div class="card"><div class="k">csv-vivo</div><h3>CSV as a table</h3><p>A Rust/WebAssembly engine with a virtual table: files of tens of MB open and filter without freezing.</p></div>
+        <div class="card"><div class="k">office-vivo</div><h3>Excel and Word</h3><p>Read-only viewer for <code>.xlsx</code>, <code>.xlsb</code>, <code>.ods</code> and <code>.docx</code>, with Excel-style number formats.</p></div>
+        <div class="card"><div class="k">pdf-vivo · html-vivo</div><h3>PDF and HTML</h3><p>PDFs with the viewer built into Chromium, and self-contained HTML reports in a tab that reloads on save.</p></div>
+        <div class="card"><div class="k">portable</div><h3>Lives in one folder</h3><p>Settings, packages and caches stay in <code>.ioncode</code> next to the program. Delete the folder and it is gone.</p></div>
+        <div class="card"><div class="k">orden-por-tipo</div><h3>Files by type</h3><p>A file panel that lists folders first, then files grouped by extension.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="editions">
+    <div class="wrap">
+      <h2>Editions</h2>
+      <p class="lead">Version 0.1.0, built from Pulsar 1.133.1 (Electron 37). Every edition is portable and fully separate from the others and from Pulsar.</p>
+      <div class="eds">
+        <div class="ed">
+          <header><img src="img/logo.svg" alt=""><div><h3>Ion Code</h3><span class="badge">stable</span></div></header>
+          <ul><li>Pulsar with fast startup</li><li>Ion Dark and Ion Light</li><li>Own name, folder and taskbar icon</li></ul>
+          <a class="btn" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCode-0.1.0-win-x64.zip">IonCode-0.1.0-win-x64.zip · 374 MB</a>
+        </div>
+        <div class="ed">
+          <header><img src="img/logo-nightly.svg" alt=""><div><h3>Ion Code Nightly</h3><span class="badge">newest · least stable</span></div></header>
+          <ul><li>Everything in Ion Code</li><li>Live viewers: Markdown, CSV, Excel/Word, PDF, HTML</li><li>Where new things land first</li></ul>
+          <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCodeNightly-0.1.0-win-x64.zip">IonCodeNightly-0.1.0-win-x64.zip · 381 MB</a>
+        </div>
+        <div class="ed">
+          <header><img src="img/logo-lite.svg" alt=""><div><h3>Ion Code Lite</h3><span class="badge">preview</span></div></header>
+          <ul><li>For now the same as Ion Code</li><li>Will become the minimal, lightest edition</li></ul>
+          <a class="btn" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCodeLite-0.1.0-win-x64.zip">IonCodeLite-0.1.0-win-x64.zip · 374 MB</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="wrap">
+      <h2>Problems &amp; solutions</h2>
+      <p class="lead">Ion Code was built on a work laptop with no admin rights and no C++ compiler. Here is what got in the way and how each problem was solved. Click a step to open it.</p>
+      <div class="journey">
+
+        <details class="step" open>
+          <summary><span class="n">01</span><span class="t">No admin rights, no compiler</span><span class="s">patch the official build instead of compiling</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>Building Pulsar from source needs Visual Studio Build Tools and a specific Node version. Neither can be installed without admin rights.</p></div>
+            <div class="f"><h4>What we found</h4><p>Almost everything Ion changes lives in JavaScript inside <code>resources\app.asar</code>. The native modules don't need to change.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Start from the official Pulsar zip, checked against its published SHA-256, and patch <code>app.asar</code> byte for byte. Each file keeps its exact size, so the archive index stays valid. Indentation absorbs the difference. Every patch checks the original text first and runs <code>node --check</code>. The <code>.exe</code> icon is changed with the Windows API, so no extra tool is needed.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">02</span><span class="t">Slow startup</span><span class="s">2.6 s → 1.6 s on a clean setup</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>Pulsar took about 3 s to be ready even with few packages, and turning packages off barely helped.</p></div>
+            <div class="f"><h4>What we found</h4><p>Pulsar's own <code>--profile-startup</code> showed that <b>44 %</b> of startup went to <code>require</code>-ing the bundled packages. Pulsar preloads all 95 of them, <b>disabled ones included</b>, and that costs about 1 s. The window itself took about 2 s because it waited for that work.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Skip the preload, show the window as soon as it exists (at its last size), and activate packages in three phases: visual first (themes, tabs, tree, restored tabs), then functional in ~40 ms batches, then everything else. The editor area stays hidden for at most 1.5 s, so the restored file appears already highlighted. A clean setup went from <span class="num">2.6 s</span> to <span class="num">1.6 s</span>.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">03</span><span class="t">The Markdown editor crashed the window</span><span class="s">dynamic import() kills the renderer</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>Opening a note with a code block such as <code>```python</code> crashed the whole window with "The editor has crashed". Notes without code blocks opened fine.</p></div>
+            <div class="f"><h4>What we found</h4><p>CodeMirror's <code>language-data</code> loads each language with a dynamic <code>import()</code>, and Pulsar's renderer dies on it. CodeMirror 6 also ships CommonJS builds, which Pulsar can load without a bundler.</p></div>
+            <div class="s2"><h4>Solution</h4><p>A static language table loaded with plain <code>require</code>. Adding a language takes one line.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">04</span><span class="t">Hard to "leave" a line in live Markdown</span><span class="s">Esc or a click on the margin</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>The line under the cursor always showed raw syntax (<code>##</code>, <code>**</code>), so you had to click somewhere else to see the note fully rendered, and that moved the cursor.</p></div>
+            <div class="f"><h4>What we found</h4><p>"Show raw syntax" can be separate from "the editor has focus". Shortcuts such as <code>Ctrl+S</code> need the focus to stay.</p></div>
+            <div class="s2"><h4>Solution</h4><p>A focus state: <code>Esc</code>, a click on empty space or the eye button render everything without moving the cursor or losing focus. Arrow keys, typing or clicking on text bring the line back.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">05</span><span class="t">A PDF viewer with nothing to download</span><span class="s">Chromium already has one</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>Neither Atom nor Pulsar ever shipped a PDF viewer, and bundling PDF.js adds weight.</p></div>
+            <div class="f"><h4>What we found</h4><p>Pulsar's window allows <code>&lt;webview&gt;</code>, and a <code>&lt;webview plugins&gt;</code> uses Chromium's own PDF viewer (PDFium). The catch: with a custom <code>partition</code> the viewer can't load its own files (<code>ERR_BLOCKED_BY_CLIENT</code>).</p></div>
+            <div class="s2"><h4>Solution</h4><p>A webview with no partition. Search, zoom, outline and print work, with no download and no patch to Pulsar.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">06</span><span class="t">Huge CSV files froze the editor</span><span class="s">virtual table + Rust/WASM</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>A CSV of tens of MB as a table, or even as text, made the editor unusable.</p></div>
+            <div class="f"><h4>What we found</h4><p>The cost is drawing, not reading. In Chromium, compiling a WebAssembly module synchronously is blocked on the main thread for modules over 4 KB.</p></div>
+            <div class="s2"><h4>Solution</h4><p>A virtual table keeps only about 40 rows in the DOM, even for 84,000 rows. The engine is Rust compiled to WebAssembly with the GNU toolchain, so Visual Studio isn't needed. It uses no wasm-bindgen and loads with async <code>WebAssembly.compile</code>. Filtering runs about <span class="num">10×</span> and sorting about <span class="num">4–6×</span> faster than JavaScript.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">07</span><span class="t">Saving silently changed the file encoding</span><span class="s">Latin-1 would become UTF-8</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>Some CSV files exported by other programs are in Windows-1252. Opening and saving one could turn it into UTF-8.</p></div>
+            <div class="f"><h4>What we found</h4><p>Pulsar applies <code>core.fileEncoding</code> (UTF-8) to every new buffer, even after the file was read in another encoding.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Check the actual bytes and set <code>windows1252</code> again after Pulsar does, so saving keeps the original encoding.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">08</span><span class="t">Excel number formats are full of surprises</span><span class="s">Excel itself as the judge</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>Showing numbers, dates and fractions exactly as Excel does is much harder than it looks.</p></div>
+            <div class="f"><h4>What we found</h4><p>Excel picks fractions from the convergents of a continued fraction (3.14159 in <code># ??/??</code> is "3 1/7", not 14/99). A negative number that rounds to zero loses its sign. Before 1 March 1900 the weekday follows Excel's own leap-year bug.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Test workbooks are checked against Excel itself, driven by COM in the background and reading <code>Range.Text</code>. The engine reproduces those rules.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">09</span><span class="t">Office files opened as gibberish</span><span class="s">they're zip files</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p><code>.xlsx</code> and <code>.docx</code> opened as unreadable text, and Excel's lock files (<code>~$book.xlsx</code>) cluttered the tree.</p></div>
+            <div class="f"><h4>What we found</h4><p>Both formats are zip archives. Excel stores each formula's last result, so a viewer doesn't need to recalculate. The npm version of SheetJS is outdated.</p></div>
+            <div class="s2"><h4>Solution</h4><p>A read-only viewer that shows the stored results, with the formula on hover. SheetJS 0.20.3 comes from its official site, and lock files are hidden.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">10</span><span class="t">Recoloring the whole UI</span><span class="s">change one number</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>Ion needed its own look, in the green of the logo, without writing a full theme from scratch.</p></div>
+            <div class="f"><h4>What we found</h4><p>One Dark UI has no fixed colors: it computes backgrounds, borders and accents from the hue of the syntax theme's background. It also caps saturation at 12 % for greens, so the result stays calm.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Ion Dark and Ion Light change the background hue from blue-grey (220) to the logo's green (152) and set the accent to the logo's exact greens. The whole interface follows.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">11</span><span class="t">Testing without getting in the way</span><span class="s">hidden, unfocusable copies</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>Automated tests opened editor windows that stole focus while someone was working.</p></div>
+            <div class="f"><h4>What we found</h4><p>Electron lets a window be created off-screen, with no focus and no taskbar button.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Tests run on a patched copy. Its window sits at x = −4000, is unfocusable and is shown without activating. It has its own config folder and is driven over the DevTools protocol. Each run checks that the foreground window didn't change.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">12</span><span class="t">Publishing a clean build</span><span class="s">nothing personal in the zip</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>A daily-use setup holds history, open projects, settings and links to source folders. None of that should ship. Links made with the wrong tool had already broken once, which is why the themes didn't show up.</p></div>
+            <div class="f"><h4>What we found</h4><p>Windows junctions created from a POSIX shell can get a mangled target path. Opening a test copy also creates a compile cache with paths over 260 characters.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Release builds always start from the official Pulsar zip, never from the daily setup. The config folder is empty, packages are copied rather than linked, and source code and notes are left out. A script scans every release for links and private strings, and the zips come from a folder that is never opened.</p></div>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <ol class="install">
+        <li>Download an edition from <a href="https://github.com/IDarkion/ion-code/releases/latest">Releases</a>.</li>
+        <li>Unzip it into a short path such as <code>C:\Apps\</code>. Very deep folders can hit Windows' 260-character path limit.</li>
+        <li>Run <code>IonCode.exe</code>, <code>IonCodeNightly.exe</code> or <code>IonCodeLite.exe</code> from the inner folder.</li>
+        <li>The <code>.exe</code> isn't code-signed, so SmartScreen may say "Windows protected your PC". Click <b>More info → Run anyway</b>.</li>
+      </ol>
+      <p class="lead">Theme: <b>Settings → Themes</b> and pick Ion Dark or Ion Light for both UI and Syntax. The built-in packages' menus are in Spanish for now.</p>
+    </div>
+  </section>
+
+  <section id="credits">
+    <div class="wrap">
+      <h2>Credits &amp; license</h2>
+      <p class="lead">Ion Code is based on <a href="https://github.com/pulsar-edit/pulsar">Pulsar</a> (© Pulsar-Edit), which is based on Atom (© GitHub Inc.). Both are MIT licensed. Their notices are kept in <a href="https://github.com/IDarkion/ion-code/blob/main/LICENSE">LICENSE</a> and in every download. Third-party libraries are listed in <a href="https://github.com/IDarkion/ion-code/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES</a>. Ion Code is not affiliated with Pulsar-Edit or GitHub.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ion Code 0.1.0 · MIT</span>
+    <span><a href="https://github.com/IDarkion/ion-code">GitHub</a> · <a href="https://github.com/IDarkion/ion-code/issues">Issues</a> · <a href="https://github.com/IDarkion/ion-code/discussions">Discussions</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, KEY = 'ion-site-theme-v1';
+    var btn = document.getElementById('userBtn'), menu = document.getElementById('menu');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle('open'); btn.setAttribute('aria-expanded', open);
+    });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.classList.remove('open'); });
+
+    var mq = matchMedia('(prefers-color-scheme: light)');
+    function apply(pref) {
+      var eff = pref === 'system' ? (mq.matches ? 'light' : 'dark') : pref;
+      root.setAttribute('data-theme', eff); root.setAttribute('data-pref', pref);
+      document.querySelectorAll('#themeSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === pref); });
+    }
+    apply(root.getAttribute('data-pref') || 'dark');
+    mq.addEventListener('change', function () { if (root.getAttribute('data-pref') === 'system') apply('system'); });
+    document.querySelectorAll('#themeSeg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        apply(b.dataset.v);
+        try { localStorage.setItem(KEY, b.dataset.v); } catch (e) {}   // saved only on click
+      });
+    });
+
+    document.querySelectorAll('#shotTabs button').forEach(function (t) {
+      t.addEventListener('click', function () {
+        document.querySelectorAll('#shotTabs button').forEach(function (x) { x.setAttribute('aria-selected', x === t); });
+        document.querySelectorAll('#shot img').forEach(function (img) { img.hidden = img.dataset.s !== t.dataset.s; });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
