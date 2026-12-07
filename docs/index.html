@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ion Code — A Hyper-Hackable Text Editor for the AI Era</title>
-<meta name="description" content="Ion Code: a portable text editor for Windows based on Pulsar and Atom, with fast startup, live Markdown/CSV/Office/PDF viewers and its own green themes.">
+<meta name="description" content="Ion Code: a portable text editor for Windows based on Pulsar and Atom, with fast startup and live Markdown/CSV/Office/PDF viewers.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <script>
   // Dark by default. Only an explicit click in Settings changes it (saved under a versioned key).
@@ -186,10 +186,10 @@
         <button role="tab" aria-selected="false" data-s="welcome">Welcome</button>
       </div>
       <div class="shot" id="shot">
-        <img data-s="markdown" class="only-dark" src="img/markdown-dark.png" alt="Ion Code rendering a Markdown note with Ion Dark">
-        <img data-s="markdown" class="only-light" src="img/markdown-light.png" alt="Ion Code rendering a Markdown note with Ion Light">
-        <img data-s="csv" class="only-dark" src="img/csv-dark.png" alt="A CSV file shown as a table with Ion Dark" hidden>
-        <img data-s="csv" class="only-light" src="img/csv-light.png" alt="A CSV file shown as a table with Ion Light" hidden>
+        <img data-s="markdown" class="only-dark" src="img/markdown-dark.png" alt="Ion Code Nightly rendering a Markdown note with its toolbar, One Dark theme">
+        <img data-s="markdown" class="only-light" src="img/markdown-light.png" alt="Ion Code Nightly rendering a Markdown note with its toolbar, One Light theme">
+        <img data-s="csv" class="only-dark" src="img/csv-dark.png" alt="A CSV file shown as a table, One Dark theme" hidden>
+        <img data-s="csv" class="only-light" src="img/csv-light.png" alt="A CSV file shown as a table, One Light theme" hidden>
         <img data-s="welcome" src="img/welcome-dark.png" alt="The Ion Code welcome screen" hidden>
       </div>
     </div>
@@ -201,7 +201,7 @@
       <p class="lead">Everything Pulsar does still works: packages, themes and the package store. On top of that:</p>
       <div class="grid">
         <div class="card"><div class="k">startup</div><h3>Window right away</h3><p>Packages load in three phases (visual, functional, secondary) instead of being preloaded all at once.</p></div>
-        <div class="card"><div class="k">ion-dark · ion-light</div><h3>Its own themes</h3><p>Green-tinted graphite or mint white, with the logo's greens as accent. The whole UI follows the editor background.</p></div>
+        <div class="card"><div class="k">md-vivo</div><h3>Markdown toolbar</h3><p>Headings, bold, lists, tasks, links, tables and code blocks in one click, a View / Code switch and a word count. <code>```csv</code> blocks show as colored, numbered tables.</p></div>
         <div class="card"><div class="k">md-vivo</div><h3>Live Markdown</h3><p>Renders as you type, like a notes app. Only the line under the cursor shows the raw syntax. <code>Esc</code> renders everything.</p></div>
         <div class="card"><div class="k">csv-vivo</div><h3>CSV as a table</h3><p>A Rust/WebAssembly engine with a virtual table: files of tens of MB open and filter without freezing.</p></div>
         <div class="card"><div class="k">office-vivo</div><h3>Excel and Word</h3><p>Read-only viewer for <code>.xlsx</code>, <code>.xlsb</code>, <code>.ods</code> and <code>.docx</code>, with Excel-style number formats.</p></div>
@@ -219,12 +219,12 @@
       <div class="eds">
         <div class="ed">
           <header><img src="img/logo.svg" alt=""><div><h3>Ion Code</h3><span class="badge">stable</span></div></header>
-          <ul><li>Pulsar with fast startup</li><li>Ion Dark and Ion Light</li><li>Own name, folder and taskbar icon</li></ul>
+          <ul><li>Pulsar with fast startup</li><li>Pulsar's themes (One Dark by default)</li><li>Own name, folder and taskbar icon</li></ul>
           <a class="btn" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCode-0.1.0-win-x64.zip">IonCode-0.1.0-win-x64.zip · 374 MB</a>
         </div>
         <div class="ed">
           <header><img src="img/logo-nightly.svg" alt=""><div><h3>Ion Code Nightly</h3><span class="badge">newest · least stable</span></div></header>
-          <ul><li>Everything in Ion Code</li><li>Live viewers: Markdown, CSV, Excel/Word, PDF, HTML</li><li>Where new things land first</li></ul>
+          <ul><li>Everything in Ion Code</li><li>Live viewers: Markdown (with toolbar), CSV, Excel/Word, PDF, HTML</li><li>Where new things land first</li></ul>
           <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCodeNightly-0.1.0-win-x64.zip">IonCodeNightly-0.1.0-win-x64.zip · 381 MB</a>
         </div>
         <div class="ed">
@@ -324,11 +324,11 @@
         </details>
 
         <details class="step">
-          <summary><span class="n">10</span><span class="t">Recoloring the whole UI</span><span class="s">change one number</span></summary>
+          <summary><span class="n">10</span><span class="t">Tables inside notes</span><span class="s">CodeMirror ignores margins</span></summary>
           <div class="pfs">
-            <div class="p"><h4>Problem</h4><p>Ion needed its own look, in the green of the logo, without writing a full theme from scratch.</p></div>
-            <div class="f"><h4>What we found</h4><p>One Dark UI has no fixed colors: it computes backgrounds, borders and accents from the hue of the syntax theme's background. It also caps saturation at 12 % for greens, so the result stays calm.</p></div>
-            <div class="s2"><h4>Solution</h4><p>Ion Dark and Ion Light change the background hue from blue-grey (220) to the logo's green (152) and set the accent to the logo's exact greens. The whole interface follows.</p></div>
+            <div class="p"><h4>Problem</h4><p>A <code>```csv</code> block in a note should read as a table, but long rows either spilled out of their box and widened the whole document, or the table needed sideways scrolling. Words were cut in half, and row numbers drifted away from their lines.</p></div>
+            <div class="f"><h4>What we found</h4><p>The editor (CodeMirror 6) measures lines and widgets without their CSS margins, so every margin around a block shifts what comes after it. Its line wrapping also passes <code>overflow-wrap: anywhere</code> down to table cells, which splits words anywhere.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Spacing became padding. The rendered table now fits the note's width and wraps text, breaking paths only after a slash. When you edit the raw CSV, each column gets its own color and rows stay on one line, scrolling inside their box with the row number pinned on the left.</p></div>
           </div>
         </details>
 
@@ -344,7 +344,7 @@
         <details class="step">
           <summary><span class="n">12</span><span class="t">Publishing a clean build</span><span class="s">nothing personal in the zip</span></summary>
           <div class="pfs">
-            <div class="p"><h4>Problem</h4><p>A daily-use setup holds history, open projects, settings and links to source folders. None of that should ship. Links made with the wrong tool had already broken once, which is why the themes didn't show up.</p></div>
+            <div class="p"><h4>Problem</h4><p>A daily-use setup holds history, open projects, settings and links to source folders. None of that should ship. Links made with the wrong tool had already broken once, so some packages didn't show up.</p></div>
             <div class="f"><h4>What we found</h4><p>Windows junctions created from a POSIX shell can get a mangled target path. Opening a test copy also creates a compile cache with paths over 260 characters.</p></div>
             <div class="s2"><h4>Solution</h4><p>Release builds always start from the official Pulsar zip, never from the daily setup. The config folder is empty, packages are copied rather than linked, and source code and notes are left out. A script scans every release for links and private strings, and the zips come from a folder that is never opened.</p></div>
           </div>
@@ -363,7 +363,7 @@
         <li>Run <code>IonCode.exe</code>, <code>IonCodeNightly.exe</code> or <code>IonCodeLite.exe</code> from the inner folder.</li>
         <li>The <code>.exe</code> isn't code-signed, so SmartScreen may say "Windows protected your PC". Click <b>More info → Run anyway</b>.</li>
       </ol>
-      <p class="lead">Theme: <b>Settings → Themes</b> and pick Ion Dark or Ion Light for both UI and Syntax. The built-in packages' menus are in Spanish for now.</p>
+      <p class="lead">Themes: Pulsar's One Dark by default, One Light in <b>Settings → Themes</b>, and any Pulsar or Atom theme works. Own themes will come in a later version. The built-in packages' menus are in Spanish for now.</p>
     </div>
   </section>
 

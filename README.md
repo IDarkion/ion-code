@@ -12,20 +12,20 @@
   <a href="https://github.com/IDarkion/ion-code/issues">Report an issue</a>
 </p>
 
-![Ion Code with the live Markdown editor (Ion Dark)](docs/img/markdown-dark.png)
+![Ion Code Nightly with the live Markdown editor and its toolbar (One Dark)](docs/img/markdown-dark.png)
 
 Ion Code is a portable text editor for Windows built from the official [Pulsar](https://github.com/pulsar-edit/pulsar) releases (Pulsar 1.133.1, Electron 37). It keeps everything Pulsar can do (packages, themes and the package store) and adds:
 
 - **Faster startup.** The window appears right away and packages load in three phases (visual, functional, secondary) instead of all at once.
-- **Its own themes:** Ion Dark (default) and Ion Light, in the green of the logo.
 - **Live viewers** (Nightly edition) for Markdown, CSV, Excel/Word, PDF and HTML, all inside the editor.
+- **A Markdown editor with a toolbar** (Nightly): headings, bold, lists, tasks, links, tables and code blocks in one click, a status bar with word count, and ` ```csv ` blocks shown as colored, numbered tables.
 - **Portable.** Unzip and run. Your settings stay in the `.ioncode` folder next to the program, not in your user profile.
 
 ## Editions
 
 | Edition | What it is | Download |
 |---|---|---|
-| **Ion Code** | Pulsar with fast startup and the Ion themes | [IonCode-0.1.0-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCode-0.1.0-win-x64.zip) |
+| **Ion Code** | Pulsar with fast startup | [IonCode-0.1.0-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCode-0.1.0-win-x64.zip) |
 | **Ion Code Nightly** | The above plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.0-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCodeNightly-0.1.0-win-x64.zip) |
 | **Ion Code Lite** | For now the same as Ion Code; it will become the minimal edition | [IonCodeLite-0.1.0-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCodeLite-0.1.0-win-x64.zip) |
 
@@ -44,7 +44,7 @@ To uninstall, delete the folder: settings, packages and caches live inside it.
 
 | Package | What it does |
 |---|---|
-| `md-vivo` | Markdown that renders as you type (CodeMirror 6). Only the line under the cursor shows the raw syntax. `Esc` or a click on the margin renders everything. |
+| `md-vivo` | Markdown that renders as you type (CodeMirror 6). Only the line under the cursor shows the raw syntax; `Esc` or a click on the margin renders everything. Toolbar for formatting, a View / Code switch, word count, and ` ```csv ` blocks as colored, numbered tables (one color per column when you edit them). |
 | `csv-vivo` | `.csv` / `.tsv` as a fast spreadsheet-like table (Rust/WebAssembly engine), with per-column filters. Smooth with files of tens of MB. |
 | `office-vivo` | Read-only viewer for `.xlsx`, `.xlsm`, `.xlsb`, `.ods` and `.docx`, with Excel-style number formats. |
 | `pdf-vivo` | PDF viewer using the one already inside Chromium. Nothing extra to download. |
@@ -53,6 +53,8 @@ To uninstall, delete the folder: settings, packages and caches live inside it.
 | `motor-vivo` | The shared Rust/WASM file engine used by the viewers. |
 
 Note: the built-in packages' menus and labels are in Spanish for now.
+
+Ion Code uses Pulsar's default themes (One Dark, One Light); any Pulsar or Atom theme works. Own themes will come in a later version.
 
 ## How it is built
 
@@ -63,7 +65,7 @@ Ion Code is **not** compiled from source. It starts from the official Pulsar por
 - the welcome and about screens;
 - the help links.
 
-The packages and themes are added afterwards as normal Pulsar packages.
+The packages are added afterwards as normal Pulsar packages.
 
 The website has a [Problems & solutions](https://idarkion.github.io/ion-code/#journey) section that tells how each part was solved.
 
