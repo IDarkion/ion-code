@@ -25,8 +25,8 @@ Ion Code is a portable text editor for Windows built from the official [Pulsar](
 
 | Edition | What it is | Download |
 |---|---|---|
-| **Ion Code** | Pulsar with fast startup | [IonCode-0.1.0-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCode-0.1.0-win-x64.zip) |
-| **Ion Code Nightly** | The above plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.0-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCodeNightly-0.1.0-win-x64.zip) |
+| **Ion Code** | Pulsar with fast startup | [IonCode-0.1.1-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.1/IonCode-0.1.1-win-x64.zip) |
+| **Ion Code Nightly** | The above plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.1-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.1/IonCodeNightly-0.1.1-win-x64.zip) |
 | **Ion Code Lite** | The minimal, lightest edition | Under construction, [coming soon](https://idarkion.github.io/ion-code/lite.html) |
 
 Each zip is about 380 MB (about 1.2 GB unzipped). Windows 10/11, 64-bit.
