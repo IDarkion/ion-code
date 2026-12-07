@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ion Code Lite — Under construction</title>
+<meta name="description" content="Ion Code Lite, the minimal and lightest edition of Ion Code, is under construction.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<script>
+  // Dark by default. Only an explicit click in Settings changes it (same key as the home page).
+  (function () {
+    var pref = null;
+    try { pref = localStorage.getItem('ion-site-theme-v1'); } catch (e) {}
+    pref = pref || 'dark';
+    var eff = pref === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : pref;
+    document.documentElement.setAttribute('data-theme', eff);
+    document.documentElement.setAttribute('data-pref', pref);
+  })();
+</script>
+<style>
+  :root {
+    --bg: #161c19; --bg2: #1b221f; --card: #202925; --line: #2c3833; --text: #d4dbd7; --muted: #8fa198;
+    --ion: #4fbf7e; --ion2: #3dae6b; --mint: #6fdc9e; --gold: #e5c07b;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  [data-theme="light"] {
+    --bg: #f5f9f7; --bg2: #e9f1ed; --card: #ffffff; --line: #d3e1da; --text: #1f2a25; --muted: #5b6e65;
+    --ion: #2f9e5f; --ion2: #3dae6b; --mint: #1d8a4e; --gold: #9a6a00;
+    --shadow: 0 10px 30px rgba(30,60,45,.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; display: flex; flex-direction: column; }
+  a { color: var(--ion); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; width: 100%; }
+
+  header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; letter-spacing: .08em; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 30px; height: 30px; }
+  nav { margin-left: auto; display: flex; gap: 18px; font-size: 15px; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  .user { position: relative; }
+  .user > button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+  .user > button:hover { color: var(--ion); border-color: var(--ion); }
+  .menu { position: absolute; right: 0; top: 46px; width: 250px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 8px; display: none; }
+  .menu.open { display: block; }
+  .menu .tab { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--ion); padding: 6px 8px 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .menu .label { font-size: 13px; color: var(--muted); padding: 2px 8px 6px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 4px 4px; }
+  .seg button { border: 1px solid var(--line); background: var(--bg2); color: var(--text); border-radius: 8px; padding: 7px 0; cursor: pointer; font: inherit; font-size: 13px; }
+  .seg button[aria-pressed="true"] { background: var(--ion2); border-color: var(--ion2); color: #fff; }
+
+  main { flex: 1; display: grid; place-items: center; padding: 64px 0; background: radial-gradient(900px 380px at 50% -40px, color-mix(in srgb, var(--ion) 18%, transparent), transparent 70%); }
+  .box { text-align: center; max-width: 620px; padding: 0 22px; }
+  .box img.logo { width: 120px; height: 120px; filter: drop-shadow(0 8px 24px color-mix(in srgb, var(--ion) 35%, transparent)); }
+  .box h1 { font-size: clamp(32px, 6vw, 48px); letter-spacing: .1em; margin: 14px 0 6px; font-weight: 600; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); background: color-mix(in srgb, var(--gold) 10%, transparent); border-radius: 999px; padding: 3px 14px; }
+  .bar { height: 6px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); overflow: hidden; margin: 26px auto 0; max-width: 320px; }
+  .bar span { display: block; height: 100%; width: 35%; background: repeating-linear-gradient(-45deg, var(--ion2) 0 10px, var(--mint) 10px 20px); background-size: 28px 28px; animation: mover 1.2s linear infinite; }
+  @keyframes mover { to { background-position: 28px 0; } }
+  @media (prefers-reduced-motion: reduce) { .bar span { animation: none; } }
+  .box p { color: var(--muted); margin: 22px 0 0; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; border: 1px solid var(--line); color: var(--text); background: var(--card); }
+  .btn:hover { text-decoration: none; border-color: var(--ion); }
+  .btn.main { background: var(--ion2); border-color: var(--ion2); color: #fff; }
+  .btn.main:hover { filter: brightness(1.08); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+
+  @media (max-width: 760px) { nav { display: none; } .user { margin-left: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.svg" alt="">ION CODE</a>
+    <nav>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#editions">Download</a>
+      <a href="index.html#install">Install</a>
+      <a href="https://github.com/IDarkion/ion-code">GitHub</a>
+    </nav>
+    <div class="user">
+      <button id="userBtn" aria-label="Settings" title="Settings" aria-haspopup="true" aria-expanded="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <div class="menu" id="menu" role="menu">
+        <div class="tab">Settings</div>
+        <div class="label">Theme</div>
+        <div class="seg" id="themeSeg">
+          <button data-v="system">System</button>
+          <button data-v="light">Light</button>
+          <button data-v="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="box">
+    <img class="logo" src="img/logo-lite.svg" alt="Ion Code Lite logo">
+    <h1>ION CODE LITE</h1>
+    <span class="badge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+      Under construction
+    </span>
+    <div class="bar" aria-hidden="true"><span></span></div>
+    <p>Lite will be the minimal, lightest edition of Ion Code: faster to download and to open, with only the essentials. It isn't ready yet, so there is no download for now.</p>
+    <p>Meanwhile you can use <b>Ion Code</b> (Pulsar with fast startup) or <b>Ion Code Nightly</b> (with the live viewers).</p>
+    <div class="cta">
+      <a class="btn main" href="index.html#editions">See the available editions</a>
+      <a class="btn" href="https://github.com/IDarkion/ion-code/releases">Releases on GitHub</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ion Code 0.1.0 · MIT</span>
+    <span><a href="https://github.com/IDarkion/ion-code">GitHub</a> · <a href="https://github.com/IDarkion/ion-code/issues">Issues</a> · <a href="https://github.com/IDarkion/ion-code/discussions">Discussions</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, KEY = 'ion-site-theme-v1';
+    var btn = document.getElementById('userBtn'), menu = document.getElementById('menu');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle('open'); btn.setAttribute('aria-expanded', open);
+    });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.classList.remove('open'); });
+
+    var mq = matchMedia('(prefers-color-scheme: light)');
+    function apply(pref) {
+      var eff = pref === 'system' ? (mq.matches ? 'light' : 'dark') : pref;
+      root.setAttribute('data-theme', eff); root.setAttribute('data-pref', pref);
+      document.querySelectorAll('#themeSeg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === pref); });
+    }
+    apply(root.getAttribute('data-pref') || 'dark');
+    mq.addEventListener('change', function () { if (root.getAttribute('data-pref') === 'system') apply('system'); });
+    document.querySelectorAll('#themeSeg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        apply(b.dataset.v);
+        try { localStorage.setItem(KEY, b.dataset.v); } catch (e) {}   // saved only on click
+      });
+    });
+  })();
+</script>
+</body>
+</html>

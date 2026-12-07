@@ -27,15 +27,15 @@ Ion Code is a portable text editor for Windows built from the official [Pulsar](
 |---|---|---|
 | **Ion Code** | Pulsar with fast startup | [IonCode-0.1.0-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCode-0.1.0-win-x64.zip) |
 | **Ion Code Nightly** | The above plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.0-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCodeNightly-0.1.0-win-x64.zip) |
-| **Ion Code Lite** | For now the same as Ion Code; it will become the minimal edition | [IonCodeLite-0.1.0-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.0/IonCodeLite-0.1.0-win-x64.zip) |
+| **Ion Code Lite** | The minimal, lightest edition | Under construction, [coming soon](https://idarkion.github.io/ion-code/lite.html) |
 
-Each zip is about 375 MB (about 1.2 GB unzipped). Windows 10/11, 64-bit.
+Each zip is about 380 MB (about 1.2 GB unzipped). Windows 10/11, 64-bit.
 
 ## Install
 
 1. Download a zip from [Releases](https://github.com/IDarkion/ion-code/releases/latest).
 2. Unzip it into a short path, for example `C:\Apps\`. Avoid very deep folders: Windows still has trouble with paths over 260 characters.
-3. Run `IonCode.exe` (or `IonCodeNightly.exe` / `IonCodeLite.exe`) inside the inner folder.
+3. Run `IonCode.exe` (or `IonCodeNightly.exe`) inside the inner folder.
 4. The `.exe` is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Click **More info → Run anyway**.
 
 To uninstall, delete the folder: settings, packages and caches live inside it.
