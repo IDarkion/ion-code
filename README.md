@@ -26,17 +26,17 @@ Ion Code is a portable text editor for Windows built from the official [Pulsar](
 
 | Edition | What it is | Download |
 |---|---|---|
-| **Ion Code** | Pulsar on Electron 45, with faster startup | [IonCode-0.1.2-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.2/IonCode-0.1.2-win-x64.zip) |
-| **Ion Code Nightly** | The above on Electron 46 beta, plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.2-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.2/IonCodeNightly-0.1.2-win-x64.zip) |
-| **Ion Code Lite** | The minimal, lightest edition | Under construction, [coming soon](https://idarkion.github.io/ion-code/lite.html) |
+| **Ion Code** | Pulsar on Electron 45, with faster startup | [IonCode-0.1.3-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.3/IonCode-0.1.3-win-x64.zip) |
+| **Ion Code Nightly** | The above on Electron 46 beta, plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.3-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.3/IonCodeNightly-0.1.3-win-x64.zip) |
+| **Ion Code Lite** | Ion Code without the GitHub package and ctags, with only English and Spanish: the lightest edition | [IonCodeLite-0.1.3-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.3/IonCodeLite-0.1.3-win-x64.zip) |
 
-Each zip is about 420 MB (about 1.3 GB unzipped). Windows 10/11, 64-bit.
+Ion Code and Nightly zips are about 420 MB (about 1.3 GB unzipped); Lite is about 260 MB (about 675 MB unzipped). Windows 10/11, 64-bit.
 
 ## Install
 
 1. Download a zip from [Releases](https://github.com/IDarkion/ion-code/releases/latest).
 2. Unzip it into a short path, for example `C:\Apps\`. Avoid very deep folders: Windows still has trouble with paths over 260 characters.
-3. Run `IonCode.exe` (or `IonCodeNightly.exe`) inside the inner folder.
+3. Run `IonCode.exe` (or `IonCodeLite.exe` / `IonCodeNightly.exe`) inside the inner folder.
 4. The `.exe` is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Click **More info → Run anyway**.
 
 To uninstall, delete the folder: settings, packages and caches live inside it.
@@ -45,13 +45,13 @@ To uninstall, delete the folder: settings, packages and caches live inside it.
 
 | Package | What it does |
 |---|---|
-| `md-vivo` | Markdown that renders as you type (CodeMirror 6). Only the line under the cursor shows the raw syntax; `Esc` or a click on the margin renders everything. Toolbar for formatting, a View / Code switch, word count, and ` ```csv ` blocks as colored, numbered tables (one color per column when you edit them). |
-| `csv-vivo` | `.csv` / `.tsv` as a fast spreadsheet-like table (Rust/WebAssembly engine), with per-column filters. Smooth with files of tens of MB. |
-| `office-vivo` | Read-only viewer for `.xlsx`, `.xlsm`, `.xlsb`, `.ods` and `.docx`, with Excel-style number formats. |
+| `md-ion` | Markdown that renders as you type (CodeMirror 6). Only the line under the cursor shows the raw syntax; `Esc` or a click on the margin renders everything. Toolbar for formatting, a View / Code switch, word count, and ` ```csv ` blocks as colored, numbered tables (one color per column when you edit them). |
+| `csv-ion` | `.csv` / `.tsv` as a fast spreadsheet-like table (Rust/WebAssembly engine), with per-column filters. Smooth with files of tens of MB. |
+| `office-ion` | Read-only viewer for `.xlsx`, `.xlsm`, `.xlsb`, `.ods` and `.docx`, with Excel-style number formats. |
 | [`pdf-ion`](https://github.com/IDarkion/pdf-ion) | PDF viewer using the one already inside Chromium. Nothing extra to download. Also on the Pulsar package registry. |
 | [`html-ion`](https://github.com/IDarkion/html-ion) | Opens self-contained HTML pages (reports, dashboards, prototypes) in a tab and reloads on save. Also on the Pulsar package registry. |
-| `orden-por-tipo` | File panel ordered by type: folders first, then files by extension and name. |
-| `motor-vivo` | The shared Rust/WASM file engine used by the viewers. |
+| `orden-por-tipo` | File panel ordered by type: folders first, then files by extension and name. A button switches to a **Folders view** like a file explorer: one folder at a time, double-click to open, clickable path, icons or a list with size and date. |
+| `motor-ion` | The shared Rust/WASM file engine used by the viewers. |
 
 Note: the built-in packages' menus and labels are in Spanish for now.
 
@@ -69,7 +69,7 @@ Ion Code is **not** compiled from source. It takes the official Pulsar portable 
 
 The packages are added afterwards as normal Pulsar packages.
 
-Moving to a newer Electron without a compiler works because almost all of Pulsar's native modules use Node-API, which doesn't change between Electron versions. Three things needed a fix: `better-sqlite3` is swapped for its Node-API build (13.2.0), the `atom://` scheme is registered with CORS so packages can load their fonts, and the tree view reads file dates the way newer Node returns them. `ctags` (used to search symbols in `tags` files) is the only native module that no longer loads: everything else works.
+Moving to a newer Electron without a compiler works because almost all of Pulsar's native modules use Node-API, which doesn't change between Electron versions. Four things needed a fix: `better-sqlite3` is swapped for its Node-API build (13.2.0), the `atom://` scheme is registered with CORS so packages can load their fonts, the tree view reads file dates the way newer Node returns them, and the clipboard uses `@electron/remote` because Electron no longer exposes `clipboard` inside the window (fixed in 0.1.3). `ctags` (used to search symbols in `tags` files) is the only native module that no longer loads: everything else works.
 
 The website has a [Problems & solutions](https://idarkion.github.io/ion-code/#journey) section that tells how each part was solved.
 
