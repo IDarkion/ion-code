@@ -14,7 +14,7 @@
 
 ![Ion Code Nightly with the live Markdown editor and its toolbar (One Dark)](docs/img/markdown-dark.png)
 
-Ion Code is a portable text editor for Windows built from the official [Pulsar](https://github.com/pulsar-edit/pulsar) releases (Pulsar 1.133.1, Electron 37). It keeps everything Pulsar can do (packages, themes and the package store) and adds:
+Ion Code is a portable text editor for Windows built from the official [Pulsar](https://github.com/pulsar-edit/pulsar) releases (Pulsar 1.133.1, Electron 32). It keeps everything Pulsar can do (packages, themes and the package store) and adds:
 
 - **Faster startup.** The window appears right away and packages load in three phases (visual, functional, secondary) instead of all at once.
 - **Live viewers** (Nightly edition) for Markdown, CSV, Excel/Word, PDF and HTML, all inside the editor.
