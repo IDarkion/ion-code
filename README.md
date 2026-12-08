@@ -47,8 +47,8 @@ To uninstall, delete the folder: settings, packages and caches live inside it.
 | `md-vivo` | Markdown that renders as you type (CodeMirror 6). Only the line under the cursor shows the raw syntax; `Esc` or a click on the margin renders everything. Toolbar for formatting, a View / Code switch, word count, and ` ```csv ` blocks as colored, numbered tables (one color per column when you edit them). |
 | `csv-vivo` | `.csv` / `.tsv` as a fast spreadsheet-like table (Rust/WebAssembly engine), with per-column filters. Smooth with files of tens of MB. |
 | `office-vivo` | Read-only viewer for `.xlsx`, `.xlsm`, `.xlsb`, `.ods` and `.docx`, with Excel-style number formats. |
-| [`pdfion`](https://github.com/IDarkion/pdfion) | PDF viewer using the one already inside Chromium. Nothing extra to download. Also on the Pulsar package registry. |
-| [`htmlion`](https://github.com/IDarkion/htmlion) | Opens self-contained HTML pages (reports, dashboards, prototypes) in a tab and reloads on save. Also on the Pulsar package registry. |
+| [`pdf-ion`](https://github.com/IDarkion/pdf-ion) | PDF viewer using the one already inside Chromium. Nothing extra to download. Also on the Pulsar package registry. |
+| [`html-ion`](https://github.com/IDarkion/html-ion) | Opens self-contained HTML pages (reports, dashboards, prototypes) in a tab and reloads on save. Also on the Pulsar package registry. |
 | `orden-por-tipo` | File panel ordered by type: folders first, then files by extension and name. |
 | `motor-vivo` | The shared Rust/WASM file engine used by the viewers. |
 
