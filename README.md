@@ -14,9 +14,10 @@
 
 ![Ion Code Nightly with the live Markdown editor and its toolbar (One Dark)](docs/img/markdown-dark.png)
 
-Ion Code is a portable text editor for Windows built from the official [Pulsar](https://github.com/pulsar-edit/pulsar) releases (Pulsar 1.133.1, Electron 32). It keeps everything Pulsar can do (packages, themes and the package store) and adds:
+Ion Code is a portable text editor for Windows built from the official [Pulsar](https://github.com/pulsar-edit/pulsar) releases (Pulsar 1.133.1 on Electron 45 (Nightly: Electron 46 beta)). It keeps everything Pulsar can do (packages, themes and the package store) and adds:
 
-- **Faster startup.** The window appears right away and packages load in three phases (visual, functional, secondary) instead of all at once.
+- **A newer Electron.** Pulsar 1.133.1 ships Electron 32 (Chromium 128), which is out of support. Ion Code runs it on Electron 45 (Chromium 156, Node 24); the Nightly edition goes further, to Electron 46 beta (Chromium 160, Node 26).
+- **Faster startup.** The bundled packages are not preloaded all at once, so the window shows about 1 s sooner.
 - **Live viewers** (Nightly edition) for Markdown, CSV, Excel/Word, PDF and HTML, all inside the editor.
 - **A Markdown editor with a toolbar** (Nightly): headings, bold, lists, tasks, links, tables and code blocks in one click, a status bar with word count, and ` ```csv ` blocks shown as colored, numbered tables.
 - **Portable.** Unzip and run. Your settings stay in the `.ioncode` folder next to the program, not in your user profile.
@@ -25,11 +26,11 @@ Ion Code is a portable text editor for Windows built from the official [Pulsar](
 
 | Edition | What it is | Download |
 |---|---|---|
-| **Ion Code** | Pulsar with fast startup | [IonCode-0.1.2-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.2/IonCode-0.1.2-win-x64.zip) |
-| **Ion Code Nightly** | The above plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.2-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.2/IonCodeNightly-0.1.2-win-x64.zip) |
+| **Ion Code** | Pulsar on Electron 45, with faster startup | [IonCode-0.1.2-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.2/IonCode-0.1.2-win-x64.zip) |
+| **Ion Code Nightly** | The above on Electron 46 beta, plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.2-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.2/IonCodeNightly-0.1.2-win-x64.zip) |
 | **Ion Code Lite** | The minimal, lightest edition | Under construction, [coming soon](https://idarkion.github.io/ion-code/lite.html) |
 
-Each zip is about 380 MB (about 1.2 GB unzipped). Windows 10/11, 64-bit.
+Each zip is about 420 MB (about 1.3 GB unzipped). Windows 10/11, 64-bit.
 
 ## Install
 
@@ -58,14 +59,17 @@ Ion Code uses Pulsar's default themes (One Dark, One Light); any Pulsar or Atom 
 
 ## How it is built
 
-Ion Code is **not** compiled from source. It starts from the official Pulsar portable zip and patches its `app.asar` byte for byte. Every patched file keeps its exact size, so the archive index stays valid, and each patch checks the original text before it writes anything. The patches cover:
+Ion Code is **not** compiled from source. It takes the official Pulsar portable zip, puts it on the official Electron runtime, and patches its `app.asar` byte for byte. Every patched file keeps its exact size, so the archive index stays valid, and each patch checks the original text before it writes anything. The patches cover:
 
 - the name, the configuration folder and the taskbar ID;
-- the fast startup;
+- no package preload;
+- a few fixes for the newer Electron (see below);
 - the welcome and about screens;
 - the help links.
 
 The packages are added afterwards as normal Pulsar packages.
+
+Moving to a newer Electron without a compiler works because almost all of Pulsar's native modules use Node-API, which doesn't change between Electron versions. Three things needed a fix: `better-sqlite3` is swapped for its Node-API build (13.2.0), the `atom://` scheme is registered with CORS so packages can load their fonts, and the tree view reads file dates the way newer Node returns them. `ctags` (used to search symbols in `tags` files) is the only native module that no longer loads: everything else works.
 
 The website has a [Problems & solutions](https://idarkion.github.io/ion-code/#journey) section that tells how each part was solved.
 

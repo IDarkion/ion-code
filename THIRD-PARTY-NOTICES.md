@@ -7,7 +7,7 @@ Ion Code itself is distributed under the MIT License (see `LICENSE`). It bundles
 | Component | License | Notice in the download |
 |---|---|---|
 | Pulsar 1.133.1 (© Pulsar-Edit) and Atom (© GitHub Inc.) | MIT | `resources\LICENSE.md` |
-| Electron 37 | MIT | `LICENSE.electron.txt` |
+| Electron 45 (Nightly: Electron 46 beta) | MIT | `LICENSE.electron.txt` |
 | Chromium and its components | BSD-3-Clause and others | `LICENSES.chromium.html` |
 | Pulsar's bundled packages and their dependencies | various (mostly MIT) | inside each package folder in `resources\app.asar` |
 

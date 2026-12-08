@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ion Code — A Hyper-Hackable Text Editor for the AI Era</title>
-<meta name="description" content="Ion Code: a portable text editor for Windows based on Pulsar and Atom, with fast startup and live Markdown/CSV/Office/PDF viewers.">
+<meta name="description" content="Ion Code: a portable text editor for Windows based on Pulsar and Atom, on a newer Electron, with faster startup and live Markdown/CSV/Office/PDF viewers.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <script>
   // Dark by default. Only an explicit click in Settings changes it (saved under a versioned key).
@@ -178,7 +178,7 @@
         <a class="btn" href="#editions">All editions</a>
         <a class="btn" href="https://github.com/IDarkion/ion-code">View on GitHub</a>
       </div>
-      <p class="small">Zip, about 380 MB. Unzip and run, nothing to install.</p>
+      <p class="small">Zip, about 430 MB. Unzip and run, nothing to install.</p>
 
       <div class="tabs" role="tablist" id="shotTabs">
         <button role="tab" aria-selected="true" data-s="markdown">Live Markdown</button>
@@ -200,7 +200,8 @@
       <h2>What Ion Code adds to Pulsar</h2>
       <p class="lead">Everything Pulsar does still works: packages, themes and the package store. On top of that:</p>
       <div class="grid">
-        <div class="card"><div class="k">startup</div><h3>Window right away</h3><p>Packages load in three phases (visual, functional, secondary) instead of being preloaded all at once.</p></div>
+        <div class="card"><div class="k">electron</div><h3>A supported Electron</h3><p>Pulsar 1.133.1 ships Electron 32 (Chromium 128), out of support. Ion Code runs on Electron 45 (Chromium 156); Nightly on Electron 46 beta (Chromium 160).</p></div>
+        <div class="card"><div class="k">startup</div><h3>Window sooner</h3><p>The bundled packages are not preloaded all at once, so the window shows about 1 s sooner.</p></div>
         <div class="card"><div class="k">md-vivo</div><h3>Markdown toolbar</h3><p>Headings, bold, lists, tasks, links, tables and code blocks in one click, a View / Code switch and a word count. <code>```csv</code> blocks show as colored, numbered tables.</p></div>
         <div class="card"><div class="k">md-vivo</div><h3>Live Markdown</h3><p>Renders as you type, like a notes app. Only the line under the cursor shows the raw syntax. <code>Esc</code> renders everything.</p></div>
         <div class="card"><div class="k">csv-vivo</div><h3>CSV as a table</h3><p>A Rust/WebAssembly engine with a virtual table: files of tens of MB open and filter without freezing.</p></div>
@@ -215,17 +216,17 @@
   <section id="editions">
     <div class="wrap">
       <h2>Editions</h2>
-      <p class="lead">Version 0.1.2, built from Pulsar 1.133.1 (Electron 32). Every edition is portable and fully separate from the others and from Pulsar.</p>
+      <p class="lead">Version 0.1.2, built from Pulsar 1.133.1 on Electron 45 (Nightly: Electron 46 beta). Every edition is portable and fully separate from the others and from Pulsar.</p>
       <div class="eds">
         <div class="ed">
           <header><img src="img/logo.svg" alt=""><div><h3>Ion Code</h3><span class="badge">stable</span></div></header>
-          <ul><li>Pulsar with fast startup</li><li>Pulsar's themes (One Dark by default)</li><li>Own name, folder and taskbar icon</li></ul>
-          <a class="btn" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.2/IonCode-0.1.2-win-x64.zip">IonCode-0.1.2-win-x64.zip · 374 MB</a>
+          <ul><li>Pulsar on Electron 45, with faster startup</li><li>Pulsar's themes (One Dark by default)</li><li>Own name, folder and taskbar icon</li></ul>
+          <a class="btn" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.2/IonCode-0.1.2-win-x64.zip">IonCode-0.1.2-win-x64.zip · 418 MB</a>
         </div>
         <div class="ed">
           <header><img src="img/logo-nightly.svg" alt=""><div><h3>Ion Code Nightly</h3><span class="badge">newest · least stable</span></div></header>
-          <ul><li>Everything in Ion Code</li><li>Live viewers: Markdown (with toolbar), CSV, Excel/Word, PDF, HTML</li><li>Where new things land first</li></ul>
-          <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.2/IonCodeNightly-0.1.2-win-x64.zip">IonCodeNightly-0.1.2-win-x64.zip · 381 MB</a>
+          <ul><li>Everything in Ion Code, on Electron 46 beta</li><li>Live viewers: Markdown (with toolbar), CSV, Excel/Word, PDF, HTML</li><li>Where new things land first</li></ul>
+          <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.2/IonCodeNightly-0.1.2-win-x64.zip">IonCodeNightly-0.1.2-win-x64.zip · 432 MB</a>
         </div>
         <div class="ed">
           <header><img src="img/logo-lite.svg" alt=""><div><h3>Ion Code Lite</h3><span class="badge">coming soon</span></div></header>
@@ -252,11 +253,11 @@
         </details>
 
         <details class="step">
-          <summary><span class="n">02</span><span class="t">Slow startup</span><span class="s">2.6 s → 1.6 s on a clean setup</span></summary>
+          <summary><span class="n">02</span><span class="t">Slow startup</span><span class="s">the window shows ~1 s sooner</span></summary>
           <div class="pfs">
             <div class="p"><h4>Problem</h4><p>Pulsar took about 3 s to be ready even with few packages, and turning packages off barely helped.</p></div>
             <div class="f"><h4>What we found</h4><p>Pulsar's own <code>--profile-startup</code> showed that <b>44 %</b> of startup went to <code>require</code>-ing the bundled packages. Pulsar preloads all 95 of them, <b>disabled ones included</b>, and that costs about 1 s. The window itself took about 2 s because it waited for that work.</p></div>
-            <div class="s2"><h4>Solution</h4><p>Skip the preload, show the window as soon as it exists (at its last size), and activate packages in three phases: visual first (themes, tabs, tree, restored tabs), then functional in ~40 ms batches, then everything else. The editor area stays hidden for at most 1.5 s, so the restored file appears already highlighted. A clean setup went from <span class="num">2.6 s</span> to <span class="num">1.6 s</span>.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Skip the preload. Earlier versions also activated packages in three phases, but since 0.1.2 Ion Code keeps only this one change, so it behaves like Pulsar in everything else. On a clean setup the window shows in <span class="num">1.28 s</span> instead of <span class="num">2.37 s</span>. The change was <a href="https://github.com/pulsar-edit/pulsar/issues/1732">proposed to Pulsar</a>, which scheduled it for its next release.</p></div>
           </div>
         </details>
 
@@ -336,8 +337,8 @@
           <summary><span class="n">11</span><span class="t">Testing without getting in the way</span><span class="s">hidden, unfocusable copies</span></summary>
           <div class="pfs">
             <div class="p"><h4>Problem</h4><p>Automated tests opened editor windows that stole focus while someone was working.</p></div>
-            <div class="f"><h4>What we found</h4><p>Electron lets a window be created off-screen, with no focus and no taskbar button.</p></div>
-            <div class="s2"><h4>Solution</h4><p>Tests run on a patched copy. Its window sits at x = −4000, is unfocusable and is shown without activating. It has its own config folder and is driven over the DevTools protocol. Each run checks that the foreground window didn't change.</p></div>
+            <div class="f"><h4>What we found</h4><p>Hiding the window is not enough: an error dialog from a crashed process is a window too. Windows can run programs on a separate desktop, where nothing can reach the screen.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Tests run on copies started on a separate Windows desktop, each with its own config folder, driven over the DevTools protocol. Each run checks that the foreground window didn't change.</p></div>
           </div>
         </details>
 
@@ -347,6 +348,15 @@
             <div class="p"><h4>Problem</h4><p>A daily-use setup holds history, open projects, settings and links to source folders. None of that should ship. Links made with the wrong tool had already broken once, so some packages didn't show up.</p></div>
             <div class="f"><h4>What we found</h4><p>Windows junctions created from a POSIX shell can get a mangled target path. Opening a test copy also creates a compile cache with paths over 260 characters.</p></div>
             <div class="s2"><h4>Solution</h4><p>Release builds always start from the official Pulsar zip, never from the daily setup. The config folder is empty, packages are copied rather than linked, and source code and notes are left out. A script scans every release for links and private strings, and the zips come from a folder that is never opened.</p></div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="n">13</span><span class="t">An Electron out of support</span><span class="s">Electron 32 → 45, without compiling</span></summary>
+          <div class="pfs">
+            <div class="p"><h4>Problem</h4><p>Pulsar 1.133.1 runs on Electron 32, which no longer gets security updates. Moving to a newer one normally means rebuilding every native module.</p></div>
+            <div class="f"><h4>What we found</h4><p>Almost all of Pulsar's native modules use Node-API, which stays the same across Electron versions. Only three things broke: <code>better-sqlite3</code> (built for one Electron), fonts loaded through <code>atom://</code> (blocked by CORS in newer Chromium) and the tree view (newer Node returns file dates differently). <code>ctags</code> is the one module that can't load.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Copy the official Electron 45 runtime (46 beta for Nightly) next to Pulsar's resources, use the Node-API build of <code>better-sqlite3</code>, register <code>atom://</code> with CORS, and patch the tree view. <code>ctags</code> now fails quietly, so its package still starts. Files, Markdown, git, the terminal and the package store all work.</p></div>
           </div>
         </details>
 
