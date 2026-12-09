@@ -171,9 +171,9 @@
       <p class="tag">A Hyper-Hackable Text Editor for the AI Era</p>
       <p class="credit">Based on Pulsar and Atom · portable · Windows 10/11 64-bit</p>
       <div class="cta">
-        <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.3/IonCodeNightly-0.1.3-win-x64.zip">
+        <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.4/IonCodeNightly-0.1.4-win-x64.zip">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          Download Nightly 0.1.3
+          Download Nightly 0.1.4
         </a>
         <a class="btn" href="#editions">All editions</a>
         <a class="btn" href="https://github.com/IDarkion/ion-code">View on GitHub</a>
@@ -208,7 +208,7 @@
         <div class="card"><div class="k">office-ion</div><h3>Excel and Word</h3><p>Read-only viewer for <code>.xlsx</code>, <code>.xlsb</code>, <code>.ods</code> and <code>.docx</code>, with Excel-style number formats.</p></div>
         <div class="card"><div class="k">pdf-ion · html-ion</div><h3>PDF and HTML</h3><p>PDFs with the viewer built into Chromium, and self-contained HTML reports in a tab that reloads on save.</p></div>
         <div class="card"><div class="k">portable</div><h3>Lives in one folder</h3><p>Settings, packages and caches stay in <code>.ioncode</code> next to the program. Delete the folder and it is gone.</p></div>
-        <div class="card"><div class="k">orden-por-tipo</div><h3>Files by type</h3><p>Folders first, then files grouped by extension. A button switches the panel to a Folders view, like a file explorer: double-click to go in or open.</p></div>
+        <div class="card"><div class="k">explorer-ion</div><h3>Files by type</h3><p>Folders first, then files grouped by extension. A button switches the panel to a Folders view, like a file explorer: double-click to go in or open, drag files out to other apps.</p></div>
       </div>
     </div>
   </section>
@@ -216,22 +216,22 @@
   <section id="editions">
     <div class="wrap">
       <h2>Editions</h2>
-      <p class="lead">Version 0.1.3, built from Pulsar 1.133.1 on Electron 45 (Nightly: Electron 46 beta). Every edition is portable and fully separate from the others and from Pulsar.</p>
+      <p class="lead">Version 0.1.4. Ion Code and Lite: Pulsar 1.133.1 on Electron 45. Nightly: Pulsar's rolling build on Electron 46 beta. Every edition is portable and fully separate from the others and from Pulsar.</p>
       <div class="eds">
         <div class="ed">
           <header><img src="img/logo.svg" alt=""><div><h3>Ion Code</h3><span class="badge">stable</span></div></header>
           <ul><li>Pulsar on Electron 45, with faster startup</li><li>Pulsar's themes (One Dark by default)</li><li>Own name, folder and taskbar icon</li></ul>
-          <a class="btn" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.3/IonCode-0.1.3-win-x64.zip">IonCode-0.1.3-win-x64.zip · 418 MB</a>
+          <a class="btn" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.4/IonCode-0.1.4-win-x64.zip">IonCode-0.1.4-win-x64.zip · 418 MB</a>
         </div>
         <div class="ed">
           <header><img src="img/logo-nightly.svg" alt=""><div><h3>Ion Code Nightly</h3><span class="badge">newest · least stable</span></div></header>
-          <ul><li>Everything in Ion Code, on Electron 46 beta</li><li>Live viewers: Markdown (with toolbar), CSV, Excel/Word, PDF, HTML</li><li>Where new things land first</li></ul>
-          <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.3/IonCodeNightly-0.1.3-win-x64.zip">IonCodeNightly-0.1.3-win-x64.zip · 432 MB</a>
+          <ul><li>Pulsar's rolling build on Electron 46 beta: Pulsar's newest fixes first</li><li>Live viewers: Markdown (with toolbar), CSV, Excel/Word, PDF, HTML</li><li>Where new things land first</li></ul>
+          <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.4/IonCodeNightly-0.1.4-win-x64.zip">IonCodeNightly-0.1.4-win-x64.zip · 432 MB</a>
         </div>
         <div class="ed">
           <header><img src="img/logo-lite.svg" alt=""><div><h3>Ion Code Lite</h3><span class="badge">lightest</span></div></header>
           <ul><li>Ion Code without the GitHub package and ctags</li><li>Only English and Spanish, no build leftovers</li><li>About 675 MB unzipped, faster first start</li></ul>
-          <a class="btn" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.3/IonCodeLite-0.1.3-win-x64.zip">IonCodeLite-0.1.3-win-x64.zip · 258 MB</a>
+          <a class="btn" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.4/IonCodeLite-0.1.4-win-x64.zip">IonCodeLite-0.1.4-win-x64.zip · 258 MB</a>
         </div>
       </div>
     </div>
@@ -355,8 +355,8 @@
           <summary><span class="n">13</span><span class="t">An Electron out of support</span><span class="s">Electron 32 → 45, without compiling</span></summary>
           <div class="pfs">
             <div class="p"><h4>Problem</h4><p>Pulsar 1.133.1 runs on Electron 32, which no longer gets security updates. Moving to a newer one normally means rebuilding every native module.</p></div>
-            <div class="f"><h4>What we found</h4><p>Almost all of Pulsar's native modules use Node-API, which stays the same across Electron versions. Only four things broke: <code>better-sqlite3</code> (built for one Electron), fonts loaded through <code>atom://</code> (blocked by CORS in newer Chromium), the tree view (newer Node returns file dates differently) and the clipboard (Electron no longer exposes it inside the window; found and fixed in 0.1.3). <code>ctags</code> is the one module that can't load.</p></div>
-            <div class="s2"><h4>Solution</h4><p>Copy the official Electron 45 runtime (46 beta for Nightly) next to Pulsar's resources, use the Node-API build of <code>better-sqlite3</code>, register <code>atom://</code> with CORS, patch the tree view, and take the clipboard from <code>@electron/remote</code>. <code>ctags</code> now fails quietly, so its package still starts. Files, Markdown, git, the terminal and the package store all work.</p></div>
+            <div class="f"><h4>What we found</h4><p>Almost all of Pulsar's native modules use Node-API, which stays the same across Electron versions. Only five things broke: <code>better-sqlite3</code> (built for one Electron), fonts loaded through <code>atom://</code> (blocked by CORS in newer Chromium), the tree view (newer Node returns file dates differently) the clipboard (Electron no longer exposes it inside the window; fixed in 0.1.3) and dropping files on a pane (Electron 32 removed <code>File.path</code>; fixed in 0.1.4). <code>ctags</code> is the one module that can't load.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Copy the official Electron 45 runtime (46 beta for Nightly) next to Pulsar's resources, use the Node-API build of <code>better-sqlite3</code>, register <code>atom://</code> with CORS, patch the tree view, take the clipboard from <code>@electron/remote</code>, and read dropped files with <code>webUtils.getPathForFile</code>. <code>ctags</code> now fails quietly, so its package still starts. Files, Markdown, git, the terminal and the package store all work.</p></div>
           </div>
         </details>
 
@@ -387,7 +387,7 @@
 
 <footer>
   <div class="wrap">
-    <span>Ion Code 0.1.3 · MIT</span>
+    <span>Ion Code 0.1.4 · MIT</span>
     <span><a href="https://github.com/IDarkion/ion-code">GitHub</a> · <a href="https://github.com/IDarkion/ion-code/issues">Issues</a> · <a href="https://github.com/IDarkion/ion-code/discussions">Discussions</a></span>
   </div>
 </footer>
