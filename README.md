@@ -14,7 +14,7 @@
 
 ![Ion Code Nightly with the live Markdown editor and its toolbar (One Dark)](docs/img/markdown-dark.png)
 
-Ion Code is a portable text editor for Windows built from the official [Pulsar](https://github.com/pulsar-edit/pulsar) releases: Ion Code and Lite are Pulsar 1.133.1 on Electron 45; Nightly is Pulsar's rolling build on Electron 46 beta. It keeps everything Pulsar can do (packages, themes and the package store) and adds:
+Ion Code is a portable text editor for Windows built from the official [Pulsar](https://github.com/pulsar-edit/pulsar) releases: Ion Code is Pulsar 1.133.1 on Electron 45; Nightly is Pulsar's rolling build on Electron 46 beta. It keeps everything Pulsar can do (packages, themes and the package store) and adds:
 
 - **A newer Electron.** Pulsar 1.133.1 ships Electron 32 (Chromium 128), which is out of support. Ion Code runs it on Electron 45 (Chromium 156, Node 24); the Nightly edition goes further, to Electron 46 beta (Chromium 160, Node 26), on top of Pulsar's rolling build so it gets Pulsar's newest fixes first.
 - **Faster startup.** The bundled packages are not preloaded all at once, so the window shows about 1 s sooner.
@@ -28,15 +28,15 @@ Ion Code is a portable text editor for Windows built from the official [Pulsar](
 |---|---|---|
 | **Ion Code** | Pulsar on Electron 45, with faster startup | [IonCode-0.1.4-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.4/IonCode-0.1.4-win-x64.zip) |
 | **Ion Code Nightly** | Pulsar's rolling build on Electron 46 beta, plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.4-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.4/IonCodeNightly-0.1.4-win-x64.zip) |
-| **Ion Code Lite** | Ion Code without the GitHub package and ctags, with only English and Spanish: the lightest edition | [IonCodeLite-0.1.4-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.4/IonCodeLite-0.1.4-win-x64.zip) |
+| **Ion Code Lite** | The minimal, lightest edition | Under construction, [coming soon](https://idarkion.github.io/ion-code/lite.html) |
 
-Ion Code and Nightly zips are about 420 MB (about 1.3 GB unzipped); Lite is about 260 MB (about 675 MB unzipped). Windows 10/11, 64-bit.
+The zips are about 420 MB (about 1.3 GB unzipped). Windows 10/11, 64-bit.
 
 ## Install
 
 1. Download a zip from [Releases](https://github.com/IDarkion/ion-code/releases/latest).
 2. Unzip it into a short path, for example `C:\Apps\`. Avoid very deep folders: Windows still has trouble with paths over 260 characters.
-3. Run `IonCode.exe` (or `IonCodeLite.exe` / `IonCodeNightly.exe`) inside the inner folder.
+3. Run `IonCode.exe` (or `IonCodeNightly.exe`) inside the inner folder.
 4. The `.exe` is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Click **More info → Run anyway**.
 
 To uninstall, delete the folder: settings, packages and caches live inside it.
