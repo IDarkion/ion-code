@@ -26,8 +26,8 @@ Ion Code is a portable text editor for Windows built from the official [Pulsar](
 
 | Edition | What it is | Download |
 |---|---|---|
-| **Ion Code** | Pulsar on Electron 45, with faster startup | [IonCode-0.1.4-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.4/IonCode-0.1.4-win-x64.zip) |
-| **Ion Code Nightly** | Pulsar's rolling build on Electron 46 beta, plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.4-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.4/IonCodeNightly-0.1.4-win-x64.zip) |
+| **Ion Code** | Pulsar on Electron 45, with faster startup | [IonCode-0.1.5-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.5/IonCode-0.1.5-win-x64.zip) |
+| **Ion Code Nightly** | Pulsar's rolling build on Electron 46 beta, plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.5-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.5/IonCodeNightly-0.1.5-win-x64.zip) |
 | **Ion Code Lite** | The minimal, lightest edition | Under construction, [coming soon](https://idarkion.github.io/ion-code/lite.html) |
 
 The zips are about 420 MB (about 1.3 GB unzipped). Windows 10/11, 64-bit.
@@ -69,7 +69,7 @@ Ion Code is **not** compiled from source. It takes the official Pulsar portable 
 
 The packages are added afterwards as normal Pulsar packages.
 
-Moving to a newer Electron without a compiler works because almost all of Pulsar's native modules use Node-API, which doesn't change between Electron versions. Five things needed a fix: `better-sqlite3` is swapped for its Node-API build (13.2.0), the `atom://` scheme is registered with CORS so packages can load their fonts, the tree view reads file dates the way newer Node returns them, and the clipboard uses `@electron/remote` because Electron no longer exposes `clipboard` inside the window (fixed in 0.1.3), and dropping files on a pane uses `webUtils.getPathForFile` because Electron 32 removed `File.path` (fixed in 0.1.4). `ctags` (used to search symbols in `tags` files) is the only native module that no longer loads: everything else works.
+Moving to a newer Electron without a compiler works because almost all of Pulsar's native modules use Node-API, which doesn't change between Electron versions. Six things needed a fix: `better-sqlite3` is swapped for its Node-API build (13.2.0), the `atom://` scheme is registered with CORS so packages can load their fonts, the tree view reads file dates the way newer Node returns them, the clipboard uses `@electron/remote` because Electron no longer exposes `clipboard` inside the window (fixed in 0.1.3), and dropping files on a pane uses `webUtils.getPathForFile` because Electron 32 removed `File.path` (fixed in 0.1.4), and the right-click menu and menu bar check focus with `webContents.isFocused()` because Electron 45 removed `BrowserWindow.isWebViewFocused` (fixed in 0.1.5). `ctags` (used to search symbols in `tags` files) is the only native module that no longer loads: everything else works.
 
 The website has a [Problems & solutions](https://idarkion.github.io/ion-code/#journey) section that tells how each part was solved.
 
