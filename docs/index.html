@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ion Code — A Hyper-Hackable Text Editor for the AI Era</title>
-<meta name="description" content="Ion Code: a portable text editor for Windows based on Pulsar and Atom, on a newer Electron, with faster startup and live Markdown/CSV/Office/PDF viewers.">
+<meta name="description" content="Ion Code: a portable text editor for Windows based on Pulsar and Atom, on a newer Electron.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <script>
   // Dark by default. Only an explicit click in Settings changes it (saved under a versioned key).
@@ -171,26 +171,17 @@
       <p class="tag">A Hyper-Hackable Text Editor for the AI Era</p>
       <p class="credit">Based on Pulsar and Atom · portable · Windows 10/11 64-bit</p>
       <div class="cta">
-        <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.5/IonCodeNightly-0.1.5-win-x64.zip">
+        <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.6/IonCodeNightly-0.1.6-win-x64.zip">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-          Download Nightly 0.1.5
+          Download Nightly 0.1.6
         </a>
         <a class="btn" href="#editions">All editions</a>
         <a class="btn" href="https://github.com/IDarkion/ion-code">View on GitHub</a>
       </div>
-      <p class="small">Zip, about 430 MB. Unzip and run, nothing to install.</p>
+      <p class="small">Zip, about 420 MB. Unzip and run, nothing to install.</p>
 
-      <div class="tabs" role="tablist" id="shotTabs">
-        <button role="tab" aria-selected="true" data-s="markdown">Live Markdown</button>
-        <button role="tab" aria-selected="false" data-s="csv">CSV table</button>
-        <button role="tab" aria-selected="false" data-s="welcome">Welcome</button>
-      </div>
       <div class="shot" id="shot">
-        <img data-s="markdown" class="only-dark" src="img/markdown-dark.png" alt="Ion Code Nightly rendering a Markdown note with its toolbar, One Dark theme">
-        <img data-s="markdown" class="only-light" src="img/markdown-light.png" alt="Ion Code Nightly rendering a Markdown note with its toolbar, One Light theme">
-        <img data-s="csv" class="only-dark" src="img/csv-dark.png" alt="A CSV file shown as a table, One Dark theme" hidden>
-        <img data-s="csv" class="only-light" src="img/csv-light.png" alt="A CSV file shown as a table, One Light theme" hidden>
-        <img data-s="welcome" src="img/welcome-dark.png" alt="The Ion Code welcome screen" hidden>
+        <img src="img/welcome-dark.png" alt="The Ion Code welcome screen">
       </div>
     </div>
   </div>
@@ -200,15 +191,10 @@
       <h2>What Ion Code adds to Pulsar</h2>
       <p class="lead">Everything Pulsar does still works: packages, themes and the package store. On top of that:</p>
       <div class="grid">
-        <div class="card"><div class="k">electron</div><h3>A supported Electron</h3><p>Pulsar 1.133.1 ships Electron 32 (Chromium 128), out of support. Ion Code runs on Electron 45 (Chromium 156); Nightly on Electron 46 beta (Chromium 160).</p></div>
-        <div class="card"><div class="k">startup</div><h3>Window sooner</h3><p>The bundled packages are not preloaded all at once, so the window shows about 1 s sooner.</p></div>
-        <div class="card"><div class="k">md-ion</div><h3>Markdown toolbar</h3><p>Headings, bold, lists, tasks, links, tables and code blocks in one click, a View / Code switch and a word count. <code>```csv</code> blocks show as colored, numbered tables.</p></div>
-        <div class="card"><div class="k">md-ion</div><h3>Live Markdown</h3><p>Renders as you type, like a notes app. Only the line under the cursor shows the raw syntax. <code>Esc</code> renders everything.</p></div>
-        <div class="card"><div class="k">csv-ion</div><h3>CSV as a table</h3><p>A Rust/WebAssembly engine with a virtual table: files of tens of MB open and filter without freezing.</p></div>
-        <div class="card"><div class="k">office-ion</div><h3>Excel and Word</h3><p>Read-only viewer for <code>.xlsx</code>, <code>.xlsb</code>, <code>.ods</code> and <code>.docx</code>, with Excel-style number formats.</p></div>
-        <div class="card"><div class="k">pdf-ion · html-ion</div><h3>PDF and HTML</h3><p>PDFs with the viewer built into Chromium, and self-contained HTML reports in a tab that reloads on save.</p></div>
+        <div class="card"><div class="k">electron</div><h3>A supported Electron</h3><p>Pulsar's rolling build ships Electron 37 (Chromium 138). Ion Code runs it on Electron 45 (Chromium 156); Nightly on Electron 46 beta (Chromium 160).</p></div>
+        <div class="card"><div class="k">core</div><h3>Pulsar's newest core</h3><p>Both editions use Pulsar's rolling build of 21 December 2026. Large files open faster than in Pulsar 1.133.1, and packages are not preloaded at startup.</p></div>
+        <div class="card"><div class="k">clean</div><h3>Nothing extra bundled</h3><p>Only the packages that Pulsar ships. Add what you need from the package store.</p></div>
         <div class="card"><div class="k">portable</div><h3>Lives in one folder</h3><p>Settings, packages and caches stay in <code>.ioncode</code> next to the program. Delete the folder and it is gone.</p></div>
-        <div class="card"><div class="k">explorer-ion</div><h3>Files by type</h3><p>Folders first, then files grouped by extension. A button switches the panel to a Folders view, like a file explorer: double-click to go in or open, drag files out to other apps.</p></div>
       </div>
     </div>
   </section>
@@ -216,22 +202,22 @@
   <section id="editions">
     <div class="wrap">
       <h2>Editions</h2>
-      <p class="lead">Version 0.1.5. Ion Code: Pulsar 1.133.1 on Electron 45. Nightly: Pulsar's rolling build on Electron 46 beta. Every edition is portable and fully separate from the others and from Pulsar.</p>
+      <p class="lead">Version 0.1.6. Both use Pulsar's rolling build 1.133.2026122104: Ion Code on Electron 45, Nightly on Electron 46 beta. Every edition is portable and fully separate from the others and from Pulsar.</p>
       <div class="eds">
         <div class="ed">
           <header><img src="img/logo.svg" alt=""><div><h3>Ion Code</h3><span class="badge">stable</span></div></header>
-          <ul><li>Pulsar on Electron 45, with faster startup</li><li>Pulsar's themes (One Dark by default)</li><li>Own name, folder and taskbar icon</li></ul>
-          <a class="btn" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.5/IonCode-0.1.5-win-x64.zip">IonCode-0.1.5-win-x64.zip · 418 MB</a>
+          <ul><li>Pulsar's rolling build on Electron 45</li><li>Pulsar's themes (One Dark by default)</li><li>Own name, folder and taskbar icon</li></ul>
+          <a class="btn" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.6/IonCode-0.1.6-win-x64.zip">IonCode-0.1.6-win-x64.zip · 417 MB</a>
         </div>
         <div class="ed">
           <header><img src="img/logo-nightly.svg" alt=""><div><h3>Ion Code Nightly</h3><span class="badge">newest · least stable</span></div></header>
-          <ul><li>Pulsar's rolling build on Electron 46 beta: Pulsar's newest fixes first</li><li>Live viewers: Markdown (with toolbar), CSV, Excel/Word, PDF, HTML</li><li>Where new things land first</li></ul>
-          <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.5/IonCodeNightly-0.1.5-win-x64.zip">IonCodeNightly-0.1.5-win-x64.zip · 430 MB</a>
+          <ul><li>The same Pulsar build on Electron 46 beta</li><li>No extra packages bundled</li><li>Where new things land first</li></ul>
+          <a class="btn main" href="https://github.com/IDarkion/ion-code/releases/download/v0.1.6/IonCodeNightly-0.1.6-win-x64.zip">IonCodeNightly-0.1.6-win-x64.zip · 424 MB</a>
         </div>
         <div class="ed">
-          <header><img src="img/logo-lite.svg" alt=""><div><h3>Ion Code Lite</h3><span class="badge">coming soon</span></div></header>
-          <ul><li>The minimal, lightest edition</li><li>Under construction: no download yet</li></ul>
-          <a class="btn" href="lite.html">Under construction</a>
+          <header><img src="img/logo-lite.svg" alt=""><div><h3>Ion Code Lite</h3><span class="badge">on hold</span></div></header>
+          <ul><li>The minimal, lightest edition</li><li>On hold: no download for now</li></ul>
+          <a class="btn" href="lite.html">On hold</a>
         </div>
       </div>
     </div>
@@ -248,7 +234,7 @@
           <div class="pfs">
             <div class="p"><h4>Problem</h4><p>Building Pulsar from source needs Visual Studio Build Tools and a specific Node version. Neither can be installed without admin rights.</p></div>
             <div class="f"><h4>What we found</h4><p>Almost everything Ion changes lives in JavaScript inside <code>resources\app.asar</code>. The native modules don't need to change.</p></div>
-            <div class="s2"><h4>Solution</h4><p>Start from the official Pulsar zip, checked against its published SHA-256, and patch <code>app.asar</code> byte for byte. Each file keeps its exact size, so the archive index stays valid. Indentation absorbs the difference. Every patch checks the original text first and runs <code>node --check</code>. The <code>.exe</code> icon is changed with the Windows API, so no extra tool is needed.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Start from the official Pulsar zip, checked against its published SHA-256, and replace only Ion's own files inside <code>app.asar</code>. A script then compares every other file with the official ones. The <code>.exe</code> icon is changed with the Windows API, so no extra tool is needed.</p></div>
           </div>
         </details>
 
@@ -257,84 +243,12 @@
           <div class="pfs">
             <div class="p"><h4>Problem</h4><p>Pulsar took about 3 s to be ready even with few packages, and turning packages off barely helped.</p></div>
             <div class="f"><h4>What we found</h4><p>Pulsar's own <code>--profile-startup</code> showed that <b>44 %</b> of startup went to <code>require</code>-ing the bundled packages. Pulsar preloads all 95 of them, <b>disabled ones included</b>, and that costs about 1 s. The window itself took about 2 s because it waited for that work.</p></div>
-            <div class="s2"><h4>Solution</h4><p>Skip the preload. Earlier versions also activated packages in three phases, but since 0.1.2 Ion Code keeps only this one change, so it behaves like Pulsar in everything else. On a clean setup the window shows in <span class="num">1.28 s</span> instead of <span class="num">2.37 s</span>. The change was <a href="https://github.com/pulsar-edit/pulsar/issues/1732">proposed to Pulsar</a>, which scheduled it for its next release.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Skip the preload. Earlier versions also activated packages in three phases, but since 0.1.2 Ion Code keeps only this one change, so it behaves like Pulsar in everything else. On a clean setup the window shows in <span class="num">1.28 s</span> instead of <span class="num">2.37 s</span>. The change was <a href="https://github.com/pulsar-edit/pulsar/issues/1732">proposed to Pulsar</a>, which now includes it in its rolling build.</p></div>
           </div>
         </details>
 
         <details class="step">
-          <summary><span class="n">03</span><span class="t">The Markdown editor crashed the window</span><span class="s">dynamic import() kills the renderer</span></summary>
-          <div class="pfs">
-            <div class="p"><h4>Problem</h4><p>Opening a note with a code block such as <code>```python</code> crashed the whole window with "The editor has crashed". Notes without code blocks opened fine.</p></div>
-            <div class="f"><h4>What we found</h4><p>CodeMirror's <code>language-data</code> loads each language with a dynamic <code>import()</code>, and Pulsar's renderer dies on it. CodeMirror 6 also ships CommonJS builds, which Pulsar can load without a bundler.</p></div>
-            <div class="s2"><h4>Solution</h4><p>A static language table loaded with plain <code>require</code>. Adding a language takes one line.</p></div>
-          </div>
-        </details>
-
-        <details class="step">
-          <summary><span class="n">04</span><span class="t">Hard to "leave" a line in live Markdown</span><span class="s">Esc or a click on the margin</span></summary>
-          <div class="pfs">
-            <div class="p"><h4>Problem</h4><p>The line under the cursor always showed raw syntax (<code>##</code>, <code>**</code>), so you had to click somewhere else to see the note fully rendered, and that moved the cursor.</p></div>
-            <div class="f"><h4>What we found</h4><p>"Show raw syntax" can be separate from "the editor has focus". Shortcuts such as <code>Ctrl+S</code> need the focus to stay.</p></div>
-            <div class="s2"><h4>Solution</h4><p>A focus state: <code>Esc</code>, a click on empty space or the eye button render everything without moving the cursor or losing focus. Arrow keys, typing or clicking on text bring the line back.</p></div>
-          </div>
-        </details>
-
-        <details class="step">
-          <summary><span class="n">05</span><span class="t">A PDF viewer with nothing to download</span><span class="s">Chromium already has one</span></summary>
-          <div class="pfs">
-            <div class="p"><h4>Problem</h4><p>Neither Atom nor Pulsar ever shipped a PDF viewer, and bundling PDF.js adds weight.</p></div>
-            <div class="f"><h4>What we found</h4><p>Pulsar's window allows <code>&lt;webview&gt;</code>, and a <code>&lt;webview plugins&gt;</code> uses Chromium's own PDF viewer (PDFium). The catch: with a custom <code>partition</code> the viewer can't load its own files (<code>ERR_BLOCKED_BY_CLIENT</code>).</p></div>
-            <div class="s2"><h4>Solution</h4><p>A webview with no partition. Search, zoom, outline and print work, with no download and no patch to Pulsar.</p></div>
-          </div>
-        </details>
-
-        <details class="step">
-          <summary><span class="n">06</span><span class="t">Huge CSV files froze the editor</span><span class="s">virtual table + Rust/WASM</span></summary>
-          <div class="pfs">
-            <div class="p"><h4>Problem</h4><p>A CSV of tens of MB as a table, or even as text, made the editor unusable.</p></div>
-            <div class="f"><h4>What we found</h4><p>The cost is drawing, not reading. In Chromium, compiling a WebAssembly module synchronously is blocked on the main thread for modules over 4 KB.</p></div>
-            <div class="s2"><h4>Solution</h4><p>A virtual table keeps only about 40 rows in the DOM, even for 84,000 rows. The engine is Rust compiled to WebAssembly with the GNU toolchain, so Visual Studio isn't needed. It uses no wasm-bindgen and loads with async <code>WebAssembly.compile</code>. Filtering runs about <span class="num">10×</span> and sorting about <span class="num">4–6×</span> faster than JavaScript.</p></div>
-          </div>
-        </details>
-
-        <details class="step">
-          <summary><span class="n">07</span><span class="t">Saving silently changed the file encoding</span><span class="s">Latin-1 would become UTF-8</span></summary>
-          <div class="pfs">
-            <div class="p"><h4>Problem</h4><p>Some CSV files exported by other programs are in Windows-1252. Opening and saving one could turn it into UTF-8.</p></div>
-            <div class="f"><h4>What we found</h4><p>Pulsar applies <code>core.fileEncoding</code> (UTF-8) to every new buffer, even after the file was read in another encoding.</p></div>
-            <div class="s2"><h4>Solution</h4><p>Check the actual bytes and set <code>windows1252</code> again after Pulsar does, so saving keeps the original encoding.</p></div>
-          </div>
-        </details>
-
-        <details class="step">
-          <summary><span class="n">08</span><span class="t">Excel number formats are full of surprises</span><span class="s">Excel itself as the judge</span></summary>
-          <div class="pfs">
-            <div class="p"><h4>Problem</h4><p>Showing numbers, dates and fractions exactly as Excel does is much harder than it looks.</p></div>
-            <div class="f"><h4>What we found</h4><p>Excel picks fractions from the convergents of a continued fraction (3.14159 in <code># ??/??</code> is "3 1/7", not 14/99). A negative number that rounds to zero loses its sign. Before 1 March 1900 the weekday follows Excel's own leap-year bug.</p></div>
-            <div class="s2"><h4>Solution</h4><p>Test workbooks are checked against Excel itself, driven by COM in the background and reading <code>Range.Text</code>. The engine reproduces those rules.</p></div>
-          </div>
-        </details>
-
-        <details class="step">
-          <summary><span class="n">09</span><span class="t">Office files opened as gibberish</span><span class="s">they're zip files</span></summary>
-          <div class="pfs">
-            <div class="p"><h4>Problem</h4><p><code>.xlsx</code> and <code>.docx</code> opened as unreadable text, and Excel's lock files (<code>~$book.xlsx</code>) cluttered the tree.</p></div>
-            <div class="f"><h4>What we found</h4><p>Both formats are zip archives. Excel stores each formula's last result, so a viewer doesn't need to recalculate. The npm version of SheetJS is outdated.</p></div>
-            <div class="s2"><h4>Solution</h4><p>A read-only viewer that shows the stored results, with the formula on hover. SheetJS 0.20.3 comes from its official site, and lock files are hidden.</p></div>
-          </div>
-        </details>
-
-        <details class="step">
-          <summary><span class="n">10</span><span class="t">Tables inside notes</span><span class="s">CodeMirror ignores margins</span></summary>
-          <div class="pfs">
-            <div class="p"><h4>Problem</h4><p>A <code>```csv</code> block in a note should read as a table, but long rows either spilled out of their box and widened the whole document, or the table needed sideways scrolling. Words were cut in half, and row numbers drifted away from their lines.</p></div>
-            <div class="f"><h4>What we found</h4><p>The editor (CodeMirror 6) measures lines and widgets without their CSS margins, so every margin around a block shifts what comes after it. Its line wrapping also passes <code>overflow-wrap: anywhere</code> down to table cells, which splits words anywhere.</p></div>
-            <div class="s2"><h4>Solution</h4><p>Spacing became padding. The rendered table now fits the note's width and wraps text, breaking paths only after a slash. When you edit the raw CSV, each column gets its own color and rows stay on one line, scrolling inside their box with the row number pinned on the left.</p></div>
-          </div>
-        </details>
-
-        <details class="step">
-          <summary><span class="n">11</span><span class="t">Testing without getting in the way</span><span class="s">hidden, unfocusable copies</span></summary>
+          <summary><span class="n">03</span><span class="t">Testing without getting in the way</span><span class="s">hidden, unfocusable copies</span></summary>
           <div class="pfs">
             <div class="p"><h4>Problem</h4><p>Automated tests opened editor windows that stole focus while someone was working.</p></div>
             <div class="f"><h4>What we found</h4><p>Hiding the window is not enough: an error dialog from a crashed process is a window too. Windows can run programs on a separate desktop, where nothing can reach the screen.</p></div>
@@ -343,20 +257,20 @@
         </details>
 
         <details class="step">
-          <summary><span class="n">12</span><span class="t">Publishing a clean build</span><span class="s">nothing personal in the zip</span></summary>
+          <summary><span class="n">04</span><span class="t">Publishing a clean build</span><span class="s">nothing personal in the zip</span></summary>
           <div class="pfs">
             <div class="p"><h4>Problem</h4><p>A daily-use setup holds history, open projects, settings and links to source folders. None of that should ship. Links made with the wrong tool had already broken once, so some packages didn't show up.</p></div>
             <div class="f"><h4>What we found</h4><p>Windows junctions created from a POSIX shell can get a mangled target path. Opening a test copy also creates a compile cache with paths over 260 characters.</p></div>
-            <div class="s2"><h4>Solution</h4><p>Release builds always start from the official Pulsar zip, never from the daily setup. The config folder is empty, packages are copied rather than linked, and source code and notes are left out. A script scans every release for links and private strings, and the zips come from a folder that is never opened.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Release builds always start from the official Pulsar zip, never from the daily setup. The config folder is empty and no extra packages are included. A script scans every release for links and private strings, and the zips come from a folder that is never opened.</p></div>
           </div>
         </details>
 
         <details class="step">
-          <summary><span class="n">13</span><span class="t">An Electron out of support</span><span class="s">Electron 32 → 45, without compiling</span></summary>
+          <summary><span class="n">05</span><span class="t">An Electron out of support</span><span class="s">Electron 32 → 45, without compiling</span></summary>
           <div class="pfs">
             <div class="p"><h4>Problem</h4><p>Pulsar 1.133.1 runs on Electron 32, which no longer gets security updates. Moving to a newer one normally means rebuilding every native module.</p></div>
-            <div class="f"><h4>What we found</h4><p>Almost all of Pulsar's native modules use Node-API, which stays the same across Electron versions. Only six things broke: <code>better-sqlite3</code> (built for one Electron), fonts loaded through <code>atom://</code> (blocked by CORS in newer Chromium), the tree view (newer Node returns file dates differently), the clipboard (Electron no longer exposes it inside the window; fixed in 0.1.3), dropping files on a pane (Electron 32 removed <code>File.path</code>; fixed in 0.1.4) and the right-click menu and menu bar (Electron 45 removed <code>isWebViewFocused</code>; fixed in 0.1.5). <code>ctags</code> is the one module that can't load.</p></div>
-            <div class="s2"><h4>Solution</h4><p>Copy the official Electron 45 runtime (46 beta for Nightly) next to Pulsar's resources, use the Node-API build of <code>better-sqlite3</code>, register <code>atom://</code> with CORS, patch the tree view, take the clipboard from <code>@electron/remote</code>, read dropped files with <code>webUtils.getPathForFile</code>, and check window focus with <code>webContents.isFocused()</code>. <code>ctags</code> now fails quietly, so its package still starts. Files, Markdown, git, the terminal and the package store all work.</p></div>
+            <div class="f"><h4>What we found</h4><p>Almost all of Pulsar's native modules use Node-API, which stays the same across Electron versions. Only six things broke: <code>better-sqlite3</code> (built for one Electron), fonts loaded through <code>atom://</code> (blocked by CORS in newer Chromium), the tree view (newer Node returns file dates differently), the clipboard (Electron no longer exposes it inside the window; fully fixed in 0.1.6), dropping files on a pane (Electron 32 removed <code>File.path</code>; fixed in 0.1.4) and the right-click menu and menu bar (Electron 45 removed <code>isWebViewFocused</code>; fixed in 0.1.5). <code>ctags</code> is the one module that can't load.</p></div>
+            <div class="s2"><h4>Solution</h4><p>Copy the official Electron 45 runtime (46 beta for Nightly) next to Pulsar's resources, use the Node-API build of <code>better-sqlite3</code>, register <code>atom://</code> with CORS, patch the tree view, pass the clipboard through the main process, read dropped files with <code>webUtils.getPathForFile</code>, and check window focus with <code>webContents.isFocused()</code>. <code>ctags</code> now fails quietly, so its package still starts. Files, Markdown, git, the terminal and the package store all work.</p></div>
           </div>
         </details>
 
@@ -373,7 +287,7 @@
         <li>Run <code>IonCode.exe</code> or <code>IonCodeNightly.exe</code> from the inner folder.</li>
         <li>The <code>.exe</code> isn't code-signed, so SmartScreen may say "Windows protected your PC". Click <b>More info → Run anyway</b>.</li>
       </ol>
-      <p class="lead">Themes: Pulsar's One Dark by default, One Light in <b>Settings → Themes</b>, and any Pulsar or Atom theme works. Own themes will come in a later version. The built-in packages' menus are in Spanish for now.</p>
+      <p class="lead">Themes: Pulsar's One Dark by default, One Light in <b>Settings → Themes</b>, and any Pulsar or Atom theme works.</p>
     </div>
   </section>
 
@@ -387,7 +301,7 @@
 
 <footer>
   <div class="wrap">
-    <span>Ion Code 0.1.5 · MIT</span>
+    <span>Ion Code 0.1.6 · MIT</span>
     <span><a href="https://github.com/IDarkion/ion-code">GitHub</a> · <a href="https://github.com/IDarkion/ion-code/issues">Issues</a> · <a href="https://github.com/IDarkion/ion-code/discussions">Discussions</a></span>
   </div>
 </footer>
@@ -415,13 +329,6 @@
       b.addEventListener('click', function () {
         apply(b.dataset.v);
         try { localStorage.setItem(KEY, b.dataset.v); } catch (e) {}   // saved only on click
-      });
-    });
-
-    document.querySelectorAll('#shotTabs button').forEach(function (t) {
-      t.addEventListener('click', function () {
-        document.querySelectorAll('#shotTabs button').forEach(function (x) { x.setAttribute('aria-selected', x === t); });
-        document.querySelectorAll('#shot img').forEach(function (img) { img.hidden = img.dataset.s !== t.dataset.s; });
       });
     });
   })();

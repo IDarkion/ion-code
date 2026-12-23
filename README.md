@@ -12,23 +12,21 @@
   <a href="https://github.com/IDarkion/ion-code/issues">Report an issue</a>
 </p>
 
-![Ion Code Nightly with the live Markdown editor and its toolbar (One Dark)](docs/img/markdown-dark.png)
+![The Ion Code welcome screen (One Dark)](docs/img/welcome-dark.png)
 
-Ion Code is a portable text editor for Windows built from the official [Pulsar](https://github.com/pulsar-edit/pulsar) releases: Ion Code is Pulsar 1.133.1 on Electron 45; Nightly is Pulsar's rolling build on Electron 46 beta. It keeps everything Pulsar can do (packages, themes and the package store) and adds:
+Ion Code is a portable text editor for Windows built from the official [Pulsar](https://github.com/pulsar-edit/pulsar) builds. Both editions use the same Pulsar rolling build (1.133.2026122104, 21 December 2026): Ion Code runs it on Electron 45 and Nightly on Electron 46 beta. It keeps everything Pulsar can do (packages, themes and the package store), adds no packages of its own, and brings:
 
-- **A newer Electron.** Pulsar 1.133.1 ships Electron 32 (Chromium 128), which is out of support. Ion Code runs it on Electron 45 (Chromium 156, Node 24); the Nightly edition goes further, to Electron 46 beta (Chromium 160, Node 26), on top of Pulsar's rolling build so it gets Pulsar's newest fixes first.
-- **Faster startup.** The bundled packages are not preloaded all at once, so the window shows about 1 s sooner.
-- **Live viewers** (Nightly edition) for Markdown, CSV, Excel/Word, PDF and HTML, all inside the editor.
-- **A Markdown editor with a toolbar** (Nightly): headings, bold, lists, tasks, links, tables and code blocks in one click, a status bar with word count, and ` ```csv ` blocks shown as colored, numbered tables.
+- **A newer Electron.** Pulsar's rolling build ships Electron 37 (Chromium 138). Ion Code runs it on Electron 45 (Chromium 156, Node 24); Nightly on Electron 46 beta (Chromium 160, Node 26).
+- **Pulsar's newest fixes.** Large files open faster than in Pulsar 1.133.1, and the bundled packages are not preloaded at startup.
 - **Portable.** Unzip and run. Your settings stay in the `.ioncode` folder next to the program, not in your user profile.
 
 ## Editions
 
 | Edition | What it is | Download |
 |---|---|---|
-| **Ion Code** | Pulsar on Electron 45, with faster startup | [IonCode-0.1.5-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.5/IonCode-0.1.5-win-x64.zip) |
-| **Ion Code Nightly** | Pulsar's rolling build on Electron 46 beta, plus the live viewers. Newest and least stable | [IonCodeNightly-0.1.5-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.5/IonCodeNightly-0.1.5-win-x64.zip) |
-| **Ion Code Lite** | The minimal, lightest edition | Under construction, [coming soon](https://idarkion.github.io/ion-code/lite.html) |
+| **Ion Code** | Pulsar's rolling build on Electron 45 | [IonCode-0.1.6-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.6/IonCode-0.1.6-win-x64.zip) |
+| **Ion Code Nightly** | The same Pulsar build on Electron 46 beta. Newest and least stable | [IonCodeNightly-0.1.6-win-x64.zip](https://github.com/IDarkion/ion-code/releases/download/v0.1.6/IonCodeNightly-0.1.6-win-x64.zip) |
+| **Ion Code Lite** | The minimal, lightest edition | [On hold](https://idarkion.github.io/ion-code/lite.html) |
 
 The zips are about 420 MB (about 1.3 GB unzipped). Windows 10/11, 64-bit.
 
@@ -41,25 +39,15 @@ The zips are about 420 MB (about 1.3 GB unzipped). Windows 10/11, 64-bit.
 
 To uninstall, delete the folder: settings, packages and caches live inside it.
 
-## Built-in packages (Nightly)
+## Packages and themes
 
-| Package | What it does |
-|---|---|
-| `md-ion` | Markdown that renders as you type (CodeMirror 6). Only the line under the cursor shows the raw syntax; `Esc` or a click on the margin renders everything. Toolbar for formatting, a View / Code switch, word count, and ` ```csv ` blocks as colored, numbered tables (one color per column when you edit them). |
-| `csv-ion` | `.csv` / `.tsv` as a fast spreadsheet-like table (Rust/WebAssembly engine), with per-column filters. Smooth with files of tens of MB. |
-| `office-ion` | Read-only viewer for `.xlsx`, `.xlsm`, `.xlsb`, `.ods` and `.docx`, with Excel-style number formats. |
-| [`pdf-ion`](https://github.com/IDarkion/pdf-ion) | PDF viewer using the one already inside Chromium. Nothing extra to download. Also on the Pulsar package registry. |
-| [`html-ion`](https://github.com/IDarkion/html-ion) | Opens self-contained HTML pages (reports, dashboards, prototypes) in a tab and reloads on save. Also on the Pulsar package registry. |
-| `explorer-ion` | File panel ordered by type: folders first, then files by extension and name. A button switches to a **Folders view** like a file explorer: one folder at a time, double-click to open, clickable path, icons or a list with size and date. Drag files from it into other apps or onto a pane. |
-| `motor-ion` | The shared Rust/WASM file engine used by the viewers. |
+The download has only the packages that Pulsar ships. Install any other from **Settings → Install**, as in Pulsar. The viewers that Nightly included up to 0.1.5 are no longer bundled.
 
-Note: the built-in packages' menus and labels are in Spanish for now.
-
-Ion Code uses Pulsar's default themes (One Dark, One Light); any Pulsar or Atom theme works. Own themes will come in a later version.
+Ion Code uses Pulsar's default themes (One Dark, One Light); any Pulsar or Atom theme works.
 
 ## How it is built
 
-Ion Code is **not** compiled from source. It takes the official Pulsar portable zip, puts it on the official Electron runtime, and patches its `app.asar` byte for byte. Every patched file keeps its exact size, so the archive index stays valid, and each patch checks the original text before it writes anything. The patches cover:
+Ion Code is **not** compiled from source. It takes the official Pulsar portable zip, puts it on the official Electron runtime, and replaces 14 files inside its `app.asar`; every other file in the archive is identical to Pulsar's. The changes cover:
 
 - the name, the configuration folder and the taskbar ID;
 - no package preload;
@@ -67,14 +55,12 @@ Ion Code is **not** compiled from source. It takes the official Pulsar portable 
 - the welcome and about screens;
 - the help links.
 
-The packages are added afterwards as normal Pulsar packages.
-
-Moving to a newer Electron without a compiler works because almost all of Pulsar's native modules use Node-API, which doesn't change between Electron versions. Six things needed a fix: `better-sqlite3` is swapped for its Node-API build (13.2.0), the `atom://` scheme is registered with CORS so packages can load their fonts, the tree view reads file dates the way newer Node returns them, the clipboard uses `@electron/remote` because Electron no longer exposes `clipboard` inside the window (fixed in 0.1.3), and dropping files on a pane uses `webUtils.getPathForFile` because Electron 32 removed `File.path` (fixed in 0.1.4), and the right-click menu and menu bar check focus with `webContents.isFocused()` because Electron 45 removed `BrowserWindow.isWebViewFocused` (fixed in 0.1.5). `ctags` (used to search symbols in `tags` files) is the only native module that no longer loads: everything else works.
+Moving to a newer Electron without a compiler works because almost all of Pulsar's native modules use Node-API, which doesn't change between Electron versions. What still needs a fix: `better-sqlite3` is swapped for its Node-API build (13.2.0), the `atom://` scheme is registered with CORS so packages can load their fonts, the clipboard goes through the main process because Electron no longer exposes it inside the window (pasting in the editor failed in 0.1.5; fixed in 0.1.6), and the right-click menu and menu bar check focus with `webContents.isFocused()` because Electron 45 removed `BrowserWindow.isWebViewFocused`. Dropping files on a pane and the tree view's file dates no longer need a patch: Pulsar's rolling build already handles them. `ctags` (used to search symbols in `tags` files) is the only native module that doesn't load.
 
 The website has a [Problems & solutions](https://idarkion.github.io/ion-code/#journey) section that tells how each part was solved.
 
 ## Credits and license
 
-Ion Code is based on **Pulsar** (© Pulsar-Edit), which is based on **Atom** (© GitHub Inc.). Both are MIT licensed, and their notices are kept in [LICENSE](LICENSE) and inside every download (`resources\LICENSE.md`). Electron and Chromium licenses ship in the zip as `LICENSE.electron.txt` and `LICENSES.chromium.html`. Third-party libraries used by the built-in packages are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Ion Code is based on **Pulsar** (© Pulsar-Edit), which is based on **Atom** (© GitHub Inc.). Both are MIT licensed, and their notices are kept in [LICENSE](LICENSE) and inside every download (`resources\LICENSE.md`). Electron and Chromium licenses ship in the zip as `LICENSE.electron.txt` and `LICENSES.chromium.html`. Third-party software is listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Ion Code is not affiliated with Pulsar-Edit or GitHub.
